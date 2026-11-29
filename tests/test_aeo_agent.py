@@ -37,6 +37,7 @@ PROVIDER_ENV = {
     "OPENCODE_API_KEY": "unit-test-only",
     "OPENCODE_API_ENDPOINT": "https://opencode.ai/inference/openai/v1/chat/completions",
     "OPENCODE_MODEL": "test-model",
+    "OPENCODE_ALLOWED_MODELS": "other-model, test-model",
 }
 
 
@@ -51,6 +52,16 @@ class AeoAgentCredentialTests(unittest.TestCase):
         self.assertEqual(result, "[]")
         mocked_build_opener.assert_not_called()
         self.assertIn("OPENCODE_API_KEY", stderr.getvalue())
+
+    @patch.dict(
+        os.environ,
+        {key: value for key, value in PROVIDER_ENV.items() if key != "OPENCODE_ALLOWED_MODELS"},
+        clear=True,
+    )
+    @patch("agents.aeo_agent.urllib.request.build_opener")
+    def test_missing_model_allowlist_fails_closed(self, mocked_build_opener):
+        self.assertEqual(generate_qa_pairs("real estate"), "[]")
+        mocked_build_opener.assert_not_called()
 
     def test_redirect_handler_rejects_cross_origin_redirects(self):
         handler = _NoRedirectHandler()
@@ -123,6 +134,11 @@ class AeoAgentCredentialTests(unittest.TestCase):
             {"OPENCODE_MODEL": "deepseek-v4-flash-free"},
             {"OPENCODE_MODEL": "bad model id"},
             {"OPENCODE_MODEL": "unapproved-free"},
+            {"OPENCODE_ALLOWED_MODELS": ""},
+            {"OPENCODE_ALLOWED_MODELS": "other-model"},
+            {"OPENCODE_ALLOWED_MODELS": "test-model, bad model id"},
+            {"OPENCODE_ALLOWED_MODELS": "test-model," + ",".join(f"allowed-{index}" for index in range(20))},
+            {"OPENCODE_ALLOWED_MODELS": "test-model," + "x" * 2040},
         ]
         for overrides in invalid_configs:
             with self.subTest(overrides=overrides), patch.dict(os.environ, {**PROVIDER_ENV, **overrides}, clear=True):
@@ -198,8 +214,12 @@ class AeoAgentCredentialTests(unittest.TestCase):
         self.assertRegex(dev_template, r"(?m)^# OPENCODE_API_KEY=$")
         self.assertIn("# OPENCODE_API_ENDPOINT=https://opencode.ai/inference/openai/v1/chat/completions", template)
         self.assertIn("# OPENCODE_MODEL=your_approved_paid_or_go_model_id", template)
+        self.assertIn("# Exact comma-separated model IDs allowed by the AEO API; must include OPENCODE_MODEL.", template)
+        self.assertIn("# OPENCODE_ALLOWED_MODELS=your_approved_paid_or_go_model_id", template)
         self.assertIn("# OPENCODE_API_ENDPOINT=https://opencode.ai/inference/openai/v1/chat/completions", dev_template)
         self.assertIn("# OPENCODE_MODEL=your_approved_paid_or_go_model_id", dev_template)
+        self.assertIn("# Exact comma-separated model IDs allowed by the AEO API; must include OPENCODE_MODEL.", dev_template)
+        self.assertIn("# OPENCODE_ALLOWED_MODELS=your_approved_paid_or_go_model_id", dev_template)
 
 
 if __name__ == "__main__":

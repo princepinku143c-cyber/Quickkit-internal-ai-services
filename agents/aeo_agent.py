@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """AEO (Answer Engine Optimization) Agent.
 
-AEO_API_ENABLED, OPENCODE_API_KEY, OPENCODE_API_ENDPOINT, and OPENCODE_MODEL
-must all be explicitly configured. Missing or invalid configuration returns an
-empty result without making a provider request. Never commit credentials to source control.
+AEO_API_ENABLED, OPENCODE_API_KEY, OPENCODE_API_ENDPOINT, OPENCODE_MODEL,
+and OPENCODE_ALLOWED_MODELS must all be explicitly configured. Missing or invalid
+configuration returns an empty result without making a provider request. Never
+commit credentials to source control.
 """
 import json
 import os
@@ -21,6 +22,8 @@ OPEN_CODE_ENDPOINT_PATHS = {
 OPEN_CODE_MODEL_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
 MAX_PROVIDER_RESPONSE_BYTES = 64 * 1024
 MAX_KEYWORD_LENGTH = 160
+MAX_ALLOWED_MODELS = 20
+MAX_ALLOWED_MODELS_LENGTH = 2048
 
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -34,9 +37,29 @@ def _provider_config():
     api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
     endpoint = os.environ.get("OPENCODE_API_ENDPOINT", "").strip()
     model = os.environ.get("OPENCODE_MODEL", "").strip()
-    if os.environ.get("AEO_API_ENABLED", "").strip() != "true" or not api_key or not endpoint or not model:
+    allowed_models_value = os.environ.get("OPENCODE_ALLOWED_MODELS", "").strip()
+    if (
+        os.environ.get("AEO_API_ENABLED", "").strip() != "true"
+        or not api_key
+        or not endpoint
+        or not model
+        or not allowed_models_value
+        or len(allowed_models_value) > MAX_ALLOWED_MODELS_LENGTH
+    ):
         return None
     if not OPEN_CODE_MODEL_PATTERN.fullmatch(model) or model.lower() == "deepseek-v4-flash-free":
+        return None
+    allowed_models = [
+        value.strip()
+        for value in allowed_models_value.split(",")
+        if value.strip()
+    ]
+    if (
+        not allowed_models
+        or len(allowed_models) > MAX_ALLOWED_MODELS
+        or any(not OPEN_CODE_MODEL_PATTERN.fullmatch(value) for value in allowed_models)
+        or model not in allowed_models
+    ):
         return None
     try:
         parsed = urlsplit(endpoint)
@@ -75,7 +98,7 @@ def generate_qa_pairs(keyword, count=5):
     provider = _provider_config()
     if provider is None:
         print(
-            "AEO agent is disabled or provider configuration is incomplete (AEO_API_ENABLED, OPENCODE_API_KEY, OPENCODE_API_ENDPOINT, OPENCODE_MODEL).",
+            "AEO agent is disabled or provider configuration is incomplete (AEO_API_ENABLED, OPENCODE_API_KEY, OPENCODE_API_ENDPOINT, OPENCODE_MODEL, OPENCODE_ALLOWED_MODELS).",
             file=sys.stderr,
         )
         return "[]"
