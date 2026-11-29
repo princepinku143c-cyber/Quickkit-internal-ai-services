@@ -50,6 +50,7 @@
     "jwks-rsa": "2.1.5"
   },
   "allowScripts": {
-    "@google/genai@1.52.0": true
+    "@google/genai@1.52.0": true,
+    "protobufjs@7.6.6": true
   }
 }
