@@ -9,7 +9,8 @@ const unboundApp = { options: {} };
 assert.equal(isAdminAppBoundToProject("quickkit-preview", "quickkit-preview"), true);
 assert.equal(isAdminAppBoundToProject("quickkit-production", "quickkit-preview"), false);
 assert.equal(isAdminAppBoundToProject(undefined, "quickkit-preview"), false);
-assert.equal(isAdminAppBoundToProject("quickkit-preview", undefined), true);
+assert.equal(isAdminAppBoundToProject("quickkit-preview", undefined), false);
+assert.equal(isAdminAppBoundToProject(undefined, undefined), false);
 assert.equal(isAdminAppBoundToProject(" quickkit-preview ", "quickkit-preview "), true);
 
 assert.deepEqual(
@@ -34,8 +35,13 @@ assert.deepEqual(
 );
 assert.deepEqual(
   selectAdminAppForProject([mismatchedApp], " "),
-  { app: mismatchedApp, blocked: false },
-  "An absent explicit target preserves existing ADC/app discovery behavior.",
+  { app: null, blocked: true },
+  "An existing app must not be reused when the deployment has no explicit project target.",
+);
+assert.deepEqual(
+  selectAdminAppForProject([], " "),
+  { app: null, blocked: false },
+  "No existing app leaves initialization to the explicit credential checks.",
 );
 
 const rootAdmin = await readFile(new URL("../api/_lib/firebaseAdmin.js", import.meta.url), "utf8");
