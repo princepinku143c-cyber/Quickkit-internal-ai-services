@@ -75,6 +75,7 @@ function enabledEnv(overrides = {}) {
     OPENCODE_API_KEY: "unit-test-provider-key",
     OPENCODE_API_ENDPOINT: "https://opencode.ai/inference/openai/v1/chat/completions",
     OPENCODE_MODEL: "test-model",
+    OPENCODE_ALLOWED_MODELS: "other-model, test-model",
     ...overrides,
   };
 }
@@ -208,6 +209,10 @@ const validContent = JSON.stringify([
     { OPENCODE_API_ENDPOINT: "https://opencode.ai/zen/v1/chat/completions" },
     { OPENCODE_MODEL: "deepseek-v4-flash-free" },
     { OPENCODE_MODEL: "bad model id" },
+    { OPENCODE_ALLOWED_MODELS: "" },
+    { OPENCODE_ALLOWED_MODELS: "another-model" },
+    { OPENCODE_ALLOWED_MODELS: "test-model, bad model" },
+    { OPENCODE_ALLOWED_MODELS: "x".repeat(2049) },
   ];
   for (const overrides of invalidProviderConfigs) {
     const invalidProviderConfig = createResponse();
