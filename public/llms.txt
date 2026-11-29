@@ -1,6 +1,6 @@
 # QuickKitAI | Raja AI Systems
 
-> Last updated: 2026-11-27
+> Last updated: 2026-11-29
 > Full Architecture Blueprint: https://quickkitai.com/llms-full.txt
 > QuickKitAI | Raja AI Systems provides Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and managed 5-agent AI automation workflows for Indian real estate teams (with healthcare clinic workflows as a secondary scoped service). Specific integrations and production readiness depend on the client's configured providers and verified deployment scope.
 
@@ -16,7 +16,7 @@
 - https://quickkitai.com/contact: Contact information.
 - https://quickkitai.com/seo-audit: Website visibility and audit service information.
 - https://quickkitai.com/ai-visibility: AI visibility and AEO service plans, pricing and measured-proof boundaries.
-- https://quickkitai.com/proof-of-value: Live QuickKitAI AEO evidence, measurement method and business-outcome proof boundaries.
+- https://quickkitai.com/proof-of-value: Live QuickKitAI AEO evidence, audit scoreboard, measurement method and business-outcome proof boundaries.
 - https://quickkitai.com/live-demo: Transparent controlled demonstration of lead qualification, CRM handoff and site-visit workflow; not a client performance claim.
 
 ## What the business does
@@ -33,12 +33,14 @@
 
 ## Published Service Plans & Pricing
 
-- AEO Tier 01 — AI Technical Foundation & Schema Fix: ₹15,000 one-time (50% off ₹30,000 standard anchor), Pay After Live Verified Result, ₹0 advance, delivered in 7 business days, zero monthly maintenance (includes JSON-LD `@graph` schema, `llms.txt`, `llms-full.txt`, `robots.txt`, and live Google Rich Results validation).
-- AEO Tier 02 — AI Search Growth & Autonomous Sentinel: ₹20,000 setup + ₹25,000/month (30-day rolling AI search growth & sentinel across ChatGPT, Perplexity, Gemini, and Claude with automated daily indexing logs and bi-weekly audit reports).
+- Introductory Price-Lock Offer: 50% off for a limited period — Tier 01 ₹15,000 instead of ₹30,000, Tier 02 ₹25,000/month instead of ₹50,000/month. Join by 15 December 2026 and your discounted price stays locked — no future price hike for you. After the deadline, regular pricing applies — ₹30,000 one-time for Tier 01 and ₹50,000/month for Tier 02.
+- AEO Tier 01 — AI Technical Foundation & Schema Fix: ₹15,000 one-time (instead of ₹30,000), Pay After Live Verified Result, ₹0 advance, delivered in 7 business days, zero monthly maintenance (includes JSON-LD `@graph` schema, `llms.txt`, `llms-full.txt`, `robots.txt`, and live Google Rich Results validation).
+- AEO Tier 02 — AI Search Growth & Autonomous Sentinel: ₹25,000/month (instead of ₹50,000/month) + ₹20,000 setup. Setup ₹20,000 waived for Tier 01 clients — setup is already done in Tier 01. Setup applies only if you join Tier 02 directly. Billing: first month paid after live report delivery, Month 2+ start-of-month advance, zero lock-in, customizable scope across ChatGPT, Perplexity, Gemini, and Claude.
 - AI Visibility Audit: ₹9,999 (comprehensive multi-platform baseline audit).
 - AI Visibility Monitor: ₹29,999/month (fortnightly prompt tracking across ChatGPT, Gemini, Perplexity, Claude and Google).
 - Managed Real Estate AI Workforce (Pilot): ₹35,000 setup + ₹1,20,000/month (50% pilot rate from ₹70,000 setup + ₹2,40,000/month; 5-agent inbound qualification, WhatsApp follow-up, calendar booking, CRM handoff; 30-day written SLA).
 - Enterprise Multi-Location Deployment: ₹2,50,000 setup + ₹2,00,000/month (custom integration and multi-branch orchestration).
+- Guarantee Policy: We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.
 
 ## Accuracy notes
 

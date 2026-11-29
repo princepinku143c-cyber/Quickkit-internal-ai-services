@@ -122,7 +122,7 @@ export const LeadForm: React.FC<Props> = ({ close, onBack, onVerified, initialDa
                 Claim the <span className="text-amber-300">Pilot Offer</span>
               </h2>
               <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-500">
-                Direct WhatsApp submission · Zero upfront risk · Pay after live result
+                Valid through 15 December 2026 · Pay after live verified result (₹0 advance)
               </p>
             </div>
 

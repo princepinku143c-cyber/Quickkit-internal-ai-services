@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { EditorialMetaBar, PublicRouteFooter, SeoMeta } from '../SeoMeta';
+import { EditorialMetaBar, FAQItem, FAQSection, HowToData, HowToSection, PublicRouteFooter, SeoMeta } from '../SeoMeta';
 
-const FAQS = [
+const FAQS: FAQItem[] = [
   {
     question: 'What information should an AI lead qualification workflow collect?',
     answer: 'Start with the minimum information sales actually needs: preferred location or project, property type, budget range, purchase timeline, and whether the prospect would like a call or site visit. Explain why the information is requested and avoid collecting sensitive details that are not needed.'
@@ -17,18 +17,21 @@ const FAQS = [
   },
   {
     question: 'Does AI lead qualification guarantee more property sales?',
-    answer: 'No. It can make intake and follow-up more consistent, but sales outcomes depend on lead quality, project fit, pricing, inventory, team follow-through, and market conditions. Measure qualified leads, appointments, attended visits, and eventual conversions against a baseline.'
+    answer: 'No. We do not guarantee rankings, citations, leads or revenue. It makes intake and follow-up more consistent, while outcomes depend on lead quality, project fit, pricing, inventory, team follow-through, and market conditions.'
   }
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map(({ question, answer }) => ({
-    '@type': 'Question',
-    name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer }
-  }))
+const GUIDE_HOWTO: HowToData = {
+  name: 'How to Build a 6-Step Real Estate AI Lead Qualification Workflow',
+  description: 'A practical six-step engineering blueprint for Indian builders and brokerages from enquiry capture to CRM recording.',
+  steps: [
+    'Capture the enquiry from an agreed website form or configured WhatsApp Business API channel.',
+    'Clarify preferred location, BHK or property type, approximate budget range, and purchase timeline.',
+    'Match answers against verified project inventory supplied by the business without inventing availability.',
+    'Route high-intent or exception cases to the assigned salesperson with full conversation context attached.',
+    'Follow up with relevant project details and offer a verified callback or site-visit slot.',
+    'Record qualification outcome, next action, owner, and timestamps inside the connected CRM.',
+  ],
 };
 
 export const RealEstateLeadQualificationGuide: React.FC = () => (
@@ -39,13 +42,15 @@ export const RealEstateLeadQualificationGuide: React.FC = () => (
       keywords="AI lead qualification real estate India, property lead qualification, WhatsApp automation for builders, real estate CRM automation, site visit booking workflow"
       canonical="https://quickkitai.com/guides/real-estate-ai-lead-qualification"
       ogType="article"
-      schemaObj={faqSchema}
+      faq={FAQS}
+      howTo={GUIDE_HOWTO}
       breadcrumbs={[
         { name: 'Home', url: 'https://quickkitai.com/' },
         { name: 'Knowledge Hub', url: 'https://quickkitai.com/blog' },
         { name: 'Lead Qualification Guide', url: 'https://quickkitai.com/guides/real-estate-ai-lead-qualification' },
       ]}
     />
+
     <header className="border-b border-white/10 bg-slate-950/80">
       <div className="mx-auto max-w-4xl px-6 py-14">
         <p className="text-xs font-bold uppercase tracking-[0.24em] text-emerald-400">Real Estate AI · India</p>
@@ -72,44 +77,27 @@ export const RealEstateLeadQualificationGuide: React.FC = () => (
       </div>
 
       <article className="space-y-5 leading-8 text-slate-300">
-        <h2 className="pt-2 text-2xl font-bold text-white">1. Start with the questions your sales team actually needs</h2>
-        <p>For a residential property enquiry, a useful first conversation may capture the preferred location or project, property type or BHK, approximate budget range, expected purchase timeline, and whether the person wants a callback or site visit. Commercial property teams may need a different set of questions. Keep the form short and adapt it to the inventory the business actually sells.</p>
-        <p>Do not ask for every possible detail at the beginning. Collect only what is relevant to matching the enquiry to a suitable project and deciding the next step. If the prospect does not know an answer, allow them to skip it.</p>
+        <h2 className="pt-2 text-2xl font-bold text-white">What questions should your real estate AI ask first?</h2>
+        <p>For a residential property enquiry, a useful first conversation captures preferred location or project, property type or BHK, approximate budget range, expected purchase timeline, and whether the buyer wants a callback or site visit. Keep the workflow concise so prospects complete qualification without drop-off.</p>
 
-        <h2 className="pt-2 text-2xl font-bold text-white">2. Use a simple, explainable qualification process</h2>
-        <ol className="list-decimal space-y-3 pl-6">
-          <li><strong className="text-white">Capture:</strong> Receive the enquiry from an agreed source such as the website form or a configured messaging channel.</li>
-          <li><strong className="text-white">Clarify:</strong> Ask a small number of conversational questions about location, budget, property type, and timing.</li>
-          <li><strong className="text-white">Match:</strong> Compare the answers with current project and inventory information supplied by the business. Never invent availability, prices, offers, or possession dates.</li>
-          <li><strong className="text-white">Route:</strong> Send high-intent or exception cases to the correct salesperson, with the answers and conversation context attached.</li>
-          <li><strong className="text-white">Follow up:</strong> If the prospect agrees, share relevant project information and offer a verified callback or site-visit option.</li>
-          <li><strong className="text-white">Record:</strong> Save the qualification outcome, next action, owner, and timestamps in the CRM or agreed lead tracker.</li>
-        </ol>
+        <h2 className="pt-2 text-2xl font-bold text-white">How does the 6-step qualification process work?</h2>
+        <HowToSection howTo={GUIDE_HOWTO} />
 
-        <h2 className="pt-2 text-2xl font-bold text-white">3. Make the CRM the source of truth</h2>
-        <p>A useful handoff should preserve the original enquiry source, contact preference, qualification answers, conversation summary, assigned salesperson, next action, and appointment status. The actual fields and stage names should match the client’s CRM. Test duplicate handling, failed synchronisation, and what happens when a lead cannot be assigned.</p>
-        <p>A CRM integration should not be described as live just because a connector exists in code or a workflow diagram. Confirm that the target account is connected and that lead creation, updates, retries, and human handoff work in a test environment.</p>
+        <h2 className="pt-2 text-2xl font-bold text-white">Why must the CRM remain the source of truth?</h2>
+        <p>A useful handoff preserves the original enquiry source, contact preference, qualification answers, conversation summary, assigned salesperson, next action, and appointment status. Confirm in staging that lead creation, duplicate checks, and human handoff write cleanly into the target CRM.</p>
 
-        <h2 className="pt-2 text-2xl font-bold text-white">4. Treat site visits as a confirmed workflow, not a promise</h2>
-        <p>Before telling a property buyer that a visit is booked, check the availability source, project, date, time, and contact details. Send a confirmation only after the booking step succeeds. If the calendar or inventory system is unavailable, explain that a person will confirm the slot instead of pretending the booking is complete.</p>
-        <p>Follow-ups should respect the prospect’s communication preferences and any applicable messaging rules. Provide a straightforward human handoff and a way to stop unwanted messages.</p>
+        <h2 className="pt-2 text-2xl font-bold text-white">How should site-visit scheduling and data trust be handled?</h2>
+        <p>Check project availability before confirming any site visit, and escalate unconfirmed slots to a salesperson. Collect only minimal data with clear purpose notices aligned with{' '}
+          <a href="https://www.nist.gov/ai" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+            NIST AI risk management guidelines
+          </a>{' '}
+          and{' '}
+          <a href="https://www.ftc.gov/business-guidance" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+            FTC truthful-claim standards
+          </a>. We do not guarantee rankings, citations, leads or revenue; we guarantee the work, verified live with before-and-after reports.
+        </p>
 
-        <h2 className="pt-2 text-2xl font-bold text-white">5. Measure the whole funnel</h2>
-        <p>Track a baseline before automation and compare it with the same metrics after launch. Useful measures include first-response time, percentage of enquiries with completed qualification, qualified-lead rate, successful CRM write rate, callback acceptance, site visits booked, visits actually attended, and opt-outs or complaints. Review lead quality with the sales team; a high number of automated replies is not the same as business impact.</p>
-        <p>Do not promise a fixed uplift in conversion or revenue before measuring a real client workflow. Outcomes depend on lead sources, project fit, response quality, inventory, salesperson follow-through, and the accuracy of the integration.</p>
-
-        <h2 className="pt-2 text-2xl font-bold text-white">6. Protect customer information and trust</h2>
-        <p>Tell prospects why information is being requested, collect only what is necessary, limit access to lead records, and document retention and deletion rules with the client. Do not use scraped private information or make unsupported claims about loan approval, property availability, guaranteed appreciation, or project status. Escalate uncertain or sensitive questions to a qualified human.</p>
-
-        <h2 className="pt-4 text-2xl font-bold text-white">Frequently asked questions</h2>
-        <div className="space-y-4">
-          {FAQS.map(({ question, answer }) => (
-            <section key={question} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <h3 className="font-bold text-white">{question}</h3>
-              <p className="mt-3 text-slate-300">{answer}</p>
-            </section>
-          ))}
-        </div>
+        <FAQSection items={FAQS} heading="Frequently asked questions" />
 
         <section className="mt-10 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
           <h2 className="text-xl font-bold text-white">Next step: map this to your sales process</h2>

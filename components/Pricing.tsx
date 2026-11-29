@@ -32,16 +32,16 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/5 px-4 py-1.5 text-[10px] font-mono font-black uppercase tracking-[.24em] text-amber-300">
             <Sparkles className="w-3 h-3"/> Commercial Service Plans
           </div>
-          <h2 className="mt-7 text-4xl md:text-6xl font-black text-white tracking-[-.05em]">Transparent Plans. Guaranteed Engineering.</h2>
+          <h2 className="mt-7 text-4xl md:text-6xl font-black text-white tracking-[-.05em]">Transparent Plans. Verified Engineering.</h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-400 max-w-3xl mx-auto">Select between our dedicated AEO, SEO & GEO Search Visibility Engine or our full Autonomous AI Workforce.</p>
 
           {/* Trust Guarantee Banner: Pay After Live Verification */}
-          <div className="mt-6 mx-auto max-w-2xl rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.05] p-3.5 backdrop-blur-md flex items-center justify-center gap-3 text-center">
+          <div className="mt-6 mx-auto max-w-3xl rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.05] p-4 backdrop-blur-md flex items-center justify-center gap-3 text-center">
             <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
-            <div className="text-xs text-slate-300">
+            <div className="text-xs leading-relaxed text-slate-300">
               <span className="font-black text-emerald-300 uppercase tracking-wider">Zero Upfront Risk: Pay After Live Result</span>
               <span className="mx-2 text-slate-600">·</span>
-              <span>We verify 100% Google Rich Results & AI crawler pass before payment release. Valid through November 30.</span>
+              <span>50% off for a limited period — Tier 01 ₹15,000 instead of ₹30,000, Tier 02 ₹25,000/month instead of ₹50,000/month. Join by 15 December 2026 and your discounted price stays locked — no future price hike for you. After the deadline, regular pricing applies — ₹30,000 one-time for Tier 01 and ₹50,000/month for Tier 02.</span>
             </div>
           </div>
 
@@ -93,7 +93,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
                     <span className="text-sm text-slate-600 line-through">₹30,000</span>
                     <span className="text-4xl font-black text-white">₹15,000</span>
                   </div>
-                  <div className="mt-1 text-[11px] text-emerald-300 font-bold">50% introductory rate · Zero monthly commitment</div>
+                  <div className="mt-1 text-[11px] text-emerald-300 font-bold">₹0 advance · Pay After Live Verified Result · Zero monthly maintenance</div>
                 </div>
 
                 <div className="mt-7 space-y-3">
@@ -121,7 +121,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
                 >
                   Claim Technical Fix <ArrowRight className="h-4 w-4" />
                 </button>
-                <p className="mt-2 text-center text-[10px] text-slate-600">7-Day Deployment Target · Staged & Verified</p>
+                <p className="mt-2 text-center text-[10px] text-slate-600">7 Business Days Delivery · ₹0 Advance · Live Verified</p>
               </div>
             </div>
 
@@ -150,7 +150,7 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
                         <span className="text-xs text-slate-600 line-through">₹40,000</span>
                         <span className="text-2xl font-black text-white">₹20,000</span>
                       </div>
-                      <div className="text-[10px] text-slate-500">paid upfront</div>
+                      <div className="text-[10px] text-amber-200">waived for Tier 01 clients</div>
                     </div>
                     <div>
                       <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Monthly Management</div>
@@ -158,9 +158,12 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
                         <span className="text-xs text-slate-600 line-through">₹50,000</span>
                         <span className="text-2xl font-black text-emerald-300">₹25,000</span>
                       </div>
-                      <div className="text-[10px] text-slate-500">per month (Day 30+)</div>
+                      <div className="text-[10px] text-slate-400">Month 1 post-report · Month 2+ advance</div>
                     </div>
                   </div>
+                  <p className="mt-3 text-[11px] leading-relaxed text-amber-100/90">
+                    Setup ₹20,000 waived for Tier 01 clients — setup is already done in Tier 01. Setup applies only if you join Tier 02 directly. Zero lock-in · customizable scope.
+                  </p>
                 </div>
 
                 <div className="mt-7 space-y-3">
@@ -183,12 +186,12 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
               <div className="mt-8 pt-6 border-t border-white/[0.06]">
                 <button
                   type="button"
-                  onClick={() => openWhatsApp('Hi QuickKitAI, I want to start the AI Search Growth & Autonomous Sentinel Retainer (₹20K setup + ₹25K/mo).')}
+                  onClick={() => openWhatsApp('Hi QuickKitAI, I want to start the AI Search Growth & Autonomous Sentinel Retainer (₹25K/mo).')}
                   className="w-full rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 py-3.5 text-xs font-black uppercase tracking-widest text-black transition hover:opacity-95 shadow-[0_10px_30px_rgba(245,158,11,.2)] flex items-center justify-center gap-2"
                 >
                   Start AI Growth Plan <ArrowRight className="h-4 w-4" />
                 </button>
-                <p className="mt-2 text-center text-[10px] text-slate-600">Daily Automated Monitoring · Fortnightly Reports</p>
+                <p className="mt-2 text-center text-[10px] text-slate-600">30-Day Rolling AI Search Growth &amp; Sentinel · Zero Lock-In</p>
               </div>
             </div>
           </div>
@@ -259,6 +262,10 @@ export const Pricing: React.FC<PricingProps> = ({ onSelectPlan }) => {
             </div>
           </div>
         )}
+
+        <p className="mt-8 text-center text-xs font-semibold text-emerald-300">
+          We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.
+        </p>
       </div>
     </section>
   );

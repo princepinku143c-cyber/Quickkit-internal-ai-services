@@ -244,7 +244,7 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
             </div>
             <div className="inline-flex items-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.08] px-4 py-2.5 text-xs font-bold text-emerald-200">
               <ShieldCheck className="h-4 w-4 text-emerald-300 shrink-0" />
-              <span>Zero Upfront Risk: Pay After Live Result (Valid through Nov 30)</span>
+              <span>Zero Upfront Risk: Pay After Live Result (Join by 15 December 2026)</span>
             </div>
           </div>
 
@@ -287,7 +287,7 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
 
                 <div className="mt-5 space-y-2">
                   {[
-                    '100% Google Rich Results Green Pass Guaranteed',
+                    '100% Google Rich Results Green Pass Verified Live',
                     'Autonomous LLM Ingestion (llms.txt, llms-full.txt)',
                     'Core Web Vitals & Latency Compression (<1.5s load speed)',
                     'Multi-Engine Citation Tracking (ChatGPT, Perplexity, Gemini, Claude)',
@@ -513,12 +513,12 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
             </p>
 
             {/* Trust Guarantee Banner: Pay After Live Verification */}
-            <div className="mt-6 mx-auto max-w-2xl rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.05] p-3.5 backdrop-blur-md flex items-center justify-center gap-3 text-center">
+            <div className="mt-6 mx-auto max-w-3xl rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.05] p-4 backdrop-blur-md flex items-center justify-center gap-3 text-center">
               <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
-              <div className="text-xs text-slate-300">
+              <div className="text-xs leading-relaxed text-slate-300">
                 <span className="font-black text-emerald-300 uppercase tracking-wider">Zero Upfront Risk: Pay After Live Result</span>
                 <span className="mx-2 text-slate-600">·</span>
-                <span>We verify 100% Google Rich Results & AI crawler pass before payment release. Valid through November 30.</span>
+                <span>50% off for a limited period — Tier 01 ₹15,000 instead of ₹30,000, Tier 02 ₹25,000/month instead of ₹50,000/month. Join by 15 December 2026 and your discounted price stays locked — no future price hike for you. After the deadline, regular pricing applies — ₹30,000 one-time for Tier 01 and ₹50,000/month for Tier 02.</span>
               </div>
             </div>
 
@@ -627,7 +627,7 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
                           <span className="text-xs text-slate-600 line-through">₹40,000</span>
                           <span className="text-2xl font-black text-white">₹20,000</span>
                         </div>
-                        <div className="text-[10px] text-slate-500">paid upfront</div>
+                        <div className="text-[10px] text-amber-200">waived for Tier 01 clients</div>
                       </div>
                       <div>
                         <div className="text-[9px] font-mono uppercase tracking-widest text-slate-500">Monthly Management</div>
@@ -635,9 +635,12 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
                           <span className="text-xs text-slate-600 line-through">₹50,000</span>
                           <span className="text-2xl font-black text-emerald-300">₹25,000</span>
                         </div>
-                        <div className="text-[10px] text-slate-500">per month (Day 30+)</div>
+                        <div className="text-[10px] text-slate-400">Month 1 post-report · Month 2+ advance</div>
                       </div>
                     </div>
+                    <p className="mt-3 text-[11px] leading-relaxed text-amber-100/90">
+                      Setup ₹20,000 waived for Tier 01 clients — setup is already done in Tier 01. Setup applies only if you join Tier 02 directly. Zero lock-in · customizable scope.
+                    </p>
                   </div>
 
                   <div className="mt-7 space-y-3">
@@ -660,12 +663,12 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
                 <div className="mt-8 pt-6 border-t border-white/[0.06]">
                   <button
                     type="button"
-                    onClick={() => openWhatsApp('Hi QuickKitAI, I want to start the AI Search Growth & Autonomous Sentinel Retainer (₹20K setup + ₹25K/mo).')}
+                    onClick={() => openWhatsApp('Hi QuickKitAI, I want to start the AI Search Growth & Autonomous Sentinel Retainer (₹25K/mo).')}
                     className="w-full rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 py-3.5 text-xs font-black uppercase tracking-widest text-black transition hover:opacity-95 shadow-[0_10px_30px_rgba(245,158,11,.2)] flex items-center justify-center gap-2"
                   >
                     Start AI Growth Plan <ArrowRight className="h-4 w-4" />
                   </button>
-                  <p className="mt-2 text-center text-[10px] text-slate-600">30-Day Rolling AI Search Growth &amp; Sentinel · Daily Logs</p>
+                  <p className="mt-2 text-center text-[10px] text-slate-600">30-Day Rolling AI Search Growth &amp; Sentinel · Zero Lock-In</p>
                 </div>
               </div>
             </div>
@@ -731,6 +734,10 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
               </div>
             </div>
           )}
+
+          <p className="mt-8 text-center text-xs font-semibold text-emerald-300">
+            We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.
+          </p>
         </div>
       </section>
 
@@ -755,7 +762,7 @@ export const PremiumLanding: React.FC<PremiumLandingProps> = ({ onBookDemo }) =>
                 <div className="grid h-9 w-9 place-items-center rounded-lg bg-amber-200 text-black"><Crown className="h-4 w-4" /></div>
                 <div>
                   <div className="text-sm font-black tracking-[0.10em]">QUICKKITAI <span className="text-amber-300">|</span> RAJA AI SYSTEMS</div>
-                  <div className="text-[9px] uppercase tracking-[0.18em] text-slate-500">quickkitai.com · Last updated: 27 November 2026 · By Prince (Raja)</div>
+                  <div className="text-[9px] uppercase tracking-[0.18em] text-slate-500">quickkitai.com · Last updated: 29 November 2026 · By Prince (Raja)</div>
                 </div>
               </div>
               <p className="mt-4 max-w-xl text-xs leading-6 text-slate-500">Managed AEO, GEO &amp; AI systems for high-response businesses in India. Public claims, integrations, SLAs and dependencies remain subject to the signed scope and live verification.</p>

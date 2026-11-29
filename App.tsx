@@ -111,7 +111,7 @@ const App: React.FC = () => {
     <section className="relative z-20 border-b border-amber-400/30 bg-gradient-to-r from-amber-500/20 via-[#07090e] to-emerald-500/20 px-4 py-3 text-center text-xs sm:text-sm text-slate-100 shadow-[0_4px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 sm:gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-0.5 text-[10px] font-black uppercase tracking-widest text-black shadow-[0_0_15px_rgba(245,158,11,0.5)]">
-          ⚡ November Pilot Offer
+          ⚡ Pilot Offer · 15 Dec 2026
         </span>
         <span className="font-bold text-white">
           Zero Upfront Risk: Pay After Live Verified Result
@@ -121,7 +121,7 @@ const App: React.FC = () => {
           AEO, SEO &amp; GEO Engine (ChatGPT, Perplexity &amp; Google AI Visibility) + Autonomous AI Workforce
         </span>
         <span className="hidden sm:inline text-emerald-300 font-bold">
-          (Valid through Nov 30)
+          (Valid through 15 December 2026)
         </span>
         <a
           href="#offer"

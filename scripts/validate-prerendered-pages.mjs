@@ -17,6 +17,17 @@ const pages = [
   ['terms', 'Terms of Service | QuickKitAI & Raja AI Systems'],
 ];
 
+const processRoutes = new Set([
+  'ai-visibility',
+  'proof-of-value',
+  'seo-audit',
+  'services/real-estate',
+  'services/healthcare',
+  'guides/real-estate-ai-lead-qualification',
+  'live-demo',
+  'contact',
+]);
+
 const sitemapPaths = [
   '/',
   '/ai-visibility',
@@ -60,21 +71,55 @@ for (const [path, title] of pages) {
   assert.ok(html.includes('"@type":"Article"'), `${path} should include Article schema`);
   assert.ok(html.includes('"@type":"Person"') && html.includes('"name":"Prince (Raja)"'), `${path} should include Person author Prince (Raja)`);
   assert.ok(html.includes('"@type":"BreadcrumbList"'), `${path} should include BreadcrumbList schema`);
-  assert.ok(html.includes('2026-11-27'), `${path} should include dateModified 2026-11-27`);
-  assert.ok(html.includes('Last updated:'), `${path} should include visible Last updated date`);
+  assert.ok(html.includes('"@type":"FAQPage"'), `${path} should include FAQPage schema`);
+  assert.ok(html.includes('2026-11-29'), `${path} should include dateModified 2026-11-29`);
+  assert.ok(html.includes('Last updated:') && html.includes('29 November 2026'), `${path} should include visible Last updated: 29 November 2026`);
   assert.ok(html.includes('Prince (Raja)'), `${path} should include visible author byline`);
+
+  if (processRoutes.has(path)) {
+    assert.ok(html.includes('"@type":"HowTo"'), `${path} process route must include HowTo schema`);
+  }
 
   const summaryMatch = html.match(/<main id="seo-prerendered-summary"[\s\S]*?<\/main>/i);
   assert.ok(summaryMatch, `${path} should wrap summary in <main id="seo-prerendered-summary">`);
-  const plainText = summaryMatch[0]
+  const summaryHtml = summaryMatch[0];
+
+  const questionHeadings = summaryHtml.match(/<h[23][^>]*>[^<]*\?<\/h[23]>/gi) || [];
+  assert.ok(questionHeadings.length >= 3, `${path} must have >= 3 question-phrased H2/H3 headings (found ${questionHeadings.length})`);
+
+  assert.ok(
+    /https:\/\/(?:digital\.gov|www\.nist\.gov|www\.ftc\.gov|www\.who\.int|pubmed\.ncbi\.nlm\.nih\.gov)/i.test(summaryHtml),
+    `${path} must include authoritative .gov / who.int / pubmed external link`
+  );
+  if (path === 'services/healthcare') {
+    assert.ok(summaryHtml.includes('https://www.who.int/') && summaryHtml.includes('https://pubmed.ncbi.nlm.nih.gov/'), 'services/healthcare must link WHO and PubMed');
+  }
+
+  const plainText = summaryHtml
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   const wordCount = plainText.split(' ').filter(Boolean).length;
-  assert.ok(wordCount >= 300, `${path} must have >= 300 words (got ${wordCount})`);
+  assert.ok(wordCount >= 350, `${path} must have >= 350 words (got ${wordCount})`);
 
-  for (const banned of ['8-10 site visits guarantee', 'site-visit guarantee', 'site visits guarantee', 'fully refunded']) {
-    assert.ok(!html.toLowerCase().includes(banned), `${path} contains prohibited lead-guarantee phrasing: ${banned}`);
+  const bodyStart = html.indexOf('<body');
+  const bodyHtml = bodyStart >= 0 ? html.slice(bodyStart) : html;
+  const bodyWithoutProtectedEmails = bodyHtml.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/gi, '');
+  assert.ok(!/admin@quickkitai\.com/i.test(bodyWithoutProtectedEmails), `${path} has unprotected admin@quickkitai.com outside <!--email_off-->`);
+
+  for (const banned of [
+    '8-10 site visits guarantee',
+    'site-visit guarantee',
+    'site visits guarantee',
+    'fully refunded',
+    '30 november',
+    'nov 30',
+    '30 nov',
+    'locked for life',
+    'lifetime lock',
+  ]) {
+    assert.ok(!html.toLowerCase().includes(banned), `${path} contains prohibited/stale wording: ${banned}`);
   }
 
   for (const routeHref of sitemapPaths) {
@@ -82,8 +127,31 @@ for (const [path, title] of pages) {
   }
 
   if (path === 'ai-visibility') {
-    assert.ok(html.includes('₹15,000') && html.includes('₹25,000') && html.includes('₹20,000'), 'ai-visibility must display Tier 01 (₹15,000) and Tier 02 (₹25,000/month + ₹20,000 setup)');
+    assert.ok(html.includes('₹15,000') && html.includes('₹25,000') && html.includes('₹20,000'), 'ai-visibility must display Tier 01 and Tier 02 pricing');
+    assert.ok(html.includes('Setup ₹20,000 waived for Tier 01 clients'), 'ai-visibility must include exact Tier 02 waiver line');
+    assert.ok(html.includes('15 December 2026') && html.includes('stays locked'), 'ai-visibility must include 15 December 2026 price-lock wording');
+    assert.ok(
+      html.includes('We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.'),
+      'ai-visibility must include exact work-guarantee wording'
+    );
+  }
+
+  if (path === 'proof-of-value') {
+    for (const token of [
+      'TcUilfilR5lb',
+      'xkKxi_u03qpV',
+      'be9fdf2d-20261127-122704',
+      'f0463973-20261127-134152',
+      'Re-run required',
+      'https://deepseoanalysis.com/',
+      'https://lucas.advancelabs.dev/tools/audit',
+      'https://webcrawler.pro/',
+    ]) {
+      assert.ok(html.includes(token), `proof-of-value Audit Scoreboard missing ${token}`);
+    }
   }
 }
 
-console.log(`Static HTML validation passed for ${pages.length} public routes (strict single H1, 30-60 title, 70-160 description, WebPage+Article+Person+BreadcrumbList+dateModified, >=300 words, zero lead guarantees, 14-route internal links).`);
+console.log(
+  `Static HTML validation passed for ${pages.length} public routes (FAQPage 13/13, HowTo 8/8, >=3 question headings, .gov/WHO citations, email_off guards, 29 Nov 2026, 15 Dec 2026 price lock, Audit Scoreboard, >=350 words).`
+);

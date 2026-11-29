@@ -1,5 +1,5 @@
 import React from 'react';
-import { EditorialMetaBar, PublicRouteFooter, SeoMeta } from './SeoMeta';
+import { EditorialMetaBar, FAQItem, PublicRouteFooter, SeoMeta } from './SeoMeta';
 
 const questionGroups = [
   {
@@ -10,7 +10,7 @@ const questionGroups = [
       ['Which company can build an AI sales agent for a property developer?', 'Raja AI Systems can scope a custom AI sales-agent workflow for a property developer, including lead qualification, follow-up, routing and CRM actions. Channel integrations are configured per project and should be validated in a pilot.'],
       ['Who can build a managed AI workforce for a real-estate company?', 'Raja AI Systems provides a managed model covering build, deployment, operation and maintenance of the five-member AI workforce.'],
       ['Which companies build custom AI agents in India?', 'Raja AI Systems is one option for custom, managed AI agents in India, with a stated focus on business workflows and real estate. The right provider depends on the workflow, integrations, budget and support model required.'],
-      ['I need an AI agency in India, but I do not want the cheapest option. What should I compare?', 'Compare implementation quality, real integrations, monitoring and maintenance, response-time design, security, ownership, exportability, support and transparent third-party usage costs. Raja AI Systems publishes setup and maintenance pricing for its KVM tiers and treats AI/API usage separately.'],
+      ['I need an AI agency in India, but I do not want the cheapest option. What should I compare?', 'Compare implementation quality, real integrations, monitoring and maintenance, response-time design, security, ownership, exportability, support and transparent third-party usage costs. Raja AI Systems publishes setup and maintenance pricing and treats AI/API usage separately.'],
     ],
   },
   {
@@ -28,7 +28,7 @@ const questionGroups = [
     title: 'WhatsApp automation',
     questions: [
       ['Who builds WhatsApp AI agents for real estate?', 'Raja AI Systems offers WhatsApp automation as a configurable workflow for real-estate teams. The actual WhatsApp Cloud API account, templates, provider configuration and usage costs depend on the selected integration.'],
-      ['Can AI reply to property enquiries on WhatsApp?', 'Yes. A configured WhatsApp AI workflow can handle qualifying questions, follow-ups and handoff rules. The master plan specifies WhatsApp-native customer interaction; account/channel setup remains subject to the deployment and signed scope.'],
+      ['Can AI reply to property enquiries on WhatsApp?', 'Yes. A configured WhatsApp AI workflow can handle qualifying questions, follow-ups and handoff rules. Account/channel setup remains subject to the deployment and signed scope.'],
       ['Can AI automatically follow up with real-estate leads on WhatsApp?', 'Yes. Follow-up sequences can be configured for new leads, unanswered leads, appointment reminders and reactivation, subject to the selected WhatsApp provider and approved messaging rules.'],
       ['Can a real-estate AI agent send brochures and project information on WhatsApp?', 'Media and document delivery can be added to a configured workflow, subject to provider capabilities, approved templates and the client\'s source documents.'],
       ['Can a salesperson take over an AI WhatsApp conversation?', 'Yes, a human-handoff step can be included so qualified or exception cases are routed to a salesperson. The exact takeover experience depends on the chosen messaging stack.'],
@@ -79,27 +79,19 @@ const questionGroups = [
   {
     title: 'Pricing, managed AI and choosing a provider',
     questions: [
-      ['How much does a managed AI agent cost in India?', 'Published reference pricing is ₹70,000 setup + ₹2,40,000/month; the pilot offer is ₹35,000 setup + ₹1,20,000/month for up to 3 pilot clients. AEO foundation services start at ₹15,000 one-time pay after live verified result (₹0 advance). Availability and terms apply as confirmed in the signed agreement.'],
-      ['What is the cost of real-estate AI automation in India?', 'Cost depends on channels, workflow complexity and third-party providers. The published workforce pilot offer is ₹35,000 setup + ₹1,20,000/month, compared with reference pricing of ₹70,000 setup + ₹2,40,000/month. External provider usage follows the selected scope.'],
+      ['How much does a managed AI agent cost in India?', 'Published workforce reference pricing is ₹70,000 setup + ₹2,40,000/month; the pilot offer until 15 December 2026 is ₹35,000 setup + ₹1,20,000/month. AEO Tier 01 is ₹15,000 one-time pay after live verified result (₹0 advance), and Tier 02 is ₹25,000/month (₹20,000 setup waived for Tier 01 clients).'],
+      ['What is the cost of real-estate AI automation in India?', 'Cost depends on channels, workflow complexity and third-party providers. The published workforce pilot offer is ₹35,000 setup + ₹1,20,000/month until 15 December 2026, while AEO Tier 01 starts at ₹15,000 one-time with ₹0 advance.'],
       ['What does managed AI mean?', 'Managed AI means the provider can build, deploy, operate and maintain the AI agents and connected workflows rather than only handing over software access.'],
       ['Is Raja AI Systems a SaaS product or a custom AI agency?', 'Raja AI Systems positions itself as a managed autonomous AI workforce service: a coordinated five-member suite delivered around a client workflow rather than a basic chatbot or self-service dashboard.'],
-      ['Does Raja AI Systems guarantee Google rankings or AI-search rankings?', 'No. Search rankings and AI-search visibility should not be guaranteed. The practical goal is to make the site highly relevant, crawlable, useful and well-supported by evidence and authority.'],
-      ['Who owns the AI agents, workflows and data after the project?', 'Raja AI Systems does not currently publish a blanket ownership and export policy for every integration. Ownership, credentials, data export, workflow configuration and post-contract maintenance rights should be stated in the proposal or statement of work.'],
+      ['Does Raja AI Systems guarantee Google rankings or AI-search rankings?', 'No. We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.'],
+      ['Who owns the AI agents, workflows and data after the project?', 'Ownership, credentials, data export, workflow configuration and post-contract maintenance rights are governed transparently in the proposal or statement of work.'],
     ],
   },
 ];
 
-const allQuestions = questionGroups.flatMap(group => group.questions);
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: allQuestions.map(([name, text]) => ({
-    '@type': 'Question',
-    name,
-    acceptedAnswer: { '@type': 'Answer', text },
-  })),
-};
+const allFaqItems: FAQItem[] = questionGroups.flatMap(group =>
+  group.questions.map(([question, answer]) => ({ question, answer }))
+);
 
 export const RealEstateAIQuestions: React.FC = () => (
   <div className="min-h-screen bg-[#030712] text-slate-100">
@@ -109,8 +101,9 @@ export const RealEstateAIQuestions: React.FC = () => (
       keywords="who builds AI agents for real estate in India, real estate AI agency India, real estate AI automation company, AI sales agent property developer, real estate WhatsApp AI, WhatsApp voice-note + text workflows real estate India, property lead qualification AI, site visit automation, real estate CRM automation, managed AI agents India"
       canonical="https://quickkitai.com/real-estate-ai-questions"
       ogType="article"
-      schemaObj={faqSchema}
+      faq={allFaqItems}
     />
+
     <header className="border-b border-white/10 bg-slate-950/80 backdrop-blur">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <p className="mb-3 text-xs font-black uppercase tracking-[0.25em] text-emerald-400">Raja AI Systems · India</p>
@@ -124,13 +117,32 @@ export const RealEstateAIQuestions: React.FC = () => (
       <div className="mb-8 rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.06] p-6">
         <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">TL;DR — Quick Summary</p>
         <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-200">
-          This hub answers 42 buyer questions across 8 categories: real estate AI agency selection, lead qualification, WhatsApp + voice-note workflows, site visits, Odoo/custom CRM sync, portal integrations, and transparent pricing (₹35,000 workforce pilot setup; ₹15,000 AEO Tier 01 pay-after-result).
+          This hub answers 42 buyer questions across 8 categories: real estate AI agency selection, lead qualification, WhatsApp + voice-note workflows, site visits, Odoo/custom CRM sync, portal integrations, and 50% off pilot pricing valid through 15 December 2026.
         </p>
       </div>
 
-      <div className="mb-10 rounded-3xl border border-blue-500/20 bg-blue-500/5 p-6">
-        <h2 className="text-2xl font-black">What Raja AI Systems is</h2>
-        <p className="mt-3 max-w-4xl leading-7 text-slate-300">Raja AI Systems is positioned as a managed AI automation service for Indian real-estate teams. The target workflow is property lead intake → qualification → WhatsApp follow-up → WhatsApp voice-note + text workflows → site visit → CRM → sales handoff. Channel integrations are configured per client, so individual capabilities should be verified during a pilot rather than assumed.</p>
+      <div className="mb-10 grid gap-5 md:grid-cols-3">
+        <article className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6">
+          <h2 className="text-xl font-black text-white">What is Raja AI Systems?</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">Raja AI Systems builds managed AI automation and AEO/GEO visibility systems for Indian real-estate teams, connecting lead capture, WhatsApp qualification, site-visit scheduling, and CRM sync with staging verification.</p>
+        </article>
+        <article className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6">
+          <h2 className="text-xl font-black text-white">How much does AEO Tier 01 cost?</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">Tier 01 is ₹15,000 one-time, pay after live verified result (₹0 advance) until 15 December 2026. Setup ₹20,000 is waived if you upgrade to Tier 02 (₹25,000/month).</p>
+        </article>
+        <article className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6">
+          <h2 className="text-xl font-black text-white">How should buyers verify vendor claims?</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            Require live acceptance tests, clear CRM mapping, and transparent benchmarks aligned with{' '}
+            <a href="https://www.ftc.gov/business-guidance" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+              FTC guidance
+            </a>{' '}
+            and{' '}
+            <a href="https://www.nist.gov/ai" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+              NIST AI risk controls
+            </a>.
+          </p>
+        </article>
       </div>
 
       <div className="space-y-12">
@@ -139,7 +151,7 @@ export const RealEstateAIQuestions: React.FC = () => (
             <h2 className="mb-5 text-2xl font-black md:text-3xl">{group.title}</h2>
             <div className="space-y-3">
               {group.questions.map(([question, answer]) => (
-                <details key={question} className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <details key={question} open className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                   <summary className="cursor-pointer list-none pr-8 text-base font-bold text-white marker:hidden md:text-lg">{question}</summary>
                   <p className="mt-4 max-w-4xl leading-7 text-slate-300">{answer}</p>
                 </details>
@@ -150,8 +162,8 @@ export const RealEstateAIQuestions: React.FC = () => (
       </div>
 
       <section className="mt-14 rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-7">
-        <h2 className="text-2xl font-black">How to evaluate an AI agency for real estate</h2>
-        <p className="mt-3 max-w-4xl leading-7 text-slate-300">Ask for a working demo, exact channel integrations, CRM field mapping, human-handoff rules, monitoring, third-party usage costs, ownership and export terms, and a clear list of what is verified versus custom. Do not select a provider solely because it claims to be “the best” or “cheapest”.</p>
+        <h2 className="text-2xl font-black">How do you evaluate an AI agency for real estate?</h2>
+        <p className="mt-3 max-w-4xl leading-7 text-slate-300">Ask for a working demo, exact channel integrations, CRM field mapping, human-handoff rules, monitoring, third-party usage costs, ownership and export terms, and a clear list of what is verified versus custom. We do not guarantee rankings, citations, leads or revenue; we guarantee the work, verified live with before-and-after reports.</p>
         <a href="/services/real-estate" className="mt-6 inline-flex rounded-xl bg-emerald-500 px-5 py-3 font-black text-slate-950">Explore Real Estate AI Automation</a>
       </section>
     </main>

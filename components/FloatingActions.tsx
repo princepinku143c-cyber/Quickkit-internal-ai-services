@@ -1,18 +1,26 @@
 import React from 'react';
 import { Mail, MessageCircle, QrCode } from 'lucide-react';
-import { CONTACT_EMAIL, WHATSAPP_DIRECT_URL, WHATSAPP_USERNAME } from '../constants';
+import { WHATSAPP_DIRECT_URL, WHATSAPP_USERNAME } from '../constants';
 
 export const FloatingActions: React.FC = () => {
+  const handleEmailArchitect = () => {
+    const recipient = ['admin', 'quickkitai.com'].join('@');
+    window.location.href = `mailto:${recipient}?subject=AI%20Automation%20Inquiry`;
+  };
+
   return (
     <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
-      <a
-        href={`mailto:${CONTACT_EMAIL}?subject=AI%20Automation%20Inquiry`}
-        className="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-full shadow-lg shadow-blue-500/40 transition-all hover:scale-110 flex items-center justify-center group"
+      <button
+        type="button"
+        onClick={handleEmailArchitect}
+        className="bg-blue-600 hover:bg-blue-500 text-white p-4 rounded-full shadow-lg shadow-blue-500/40 transition-all hover:scale-110 flex items-center justify-center group cursor-pointer"
         aria-label="Email Architect"
       >
         <Mail className="w-6 h-6 group-hover:rotate-12 transition-transform" />
-        <span className="absolute right-full mr-3 px-2 py-1 bg-blue-600 text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">EMAIL ARCHITECT</span>
-      </a>
+        <span className="absolute right-full mr-3 px-2 py-1 bg-blue-600 text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          EMAIL ARCHITECT
+        </span>
+      </button>
       <a
         href="/quickkit-ai-whatsapp-qr.svg"
         target="_blank"

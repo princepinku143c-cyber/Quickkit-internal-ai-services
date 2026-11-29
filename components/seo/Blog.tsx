@@ -1,5 +1,5 @@
 import React from 'react';
-import { EditorialMetaBar, PublicRouteFooter, SeoMeta } from '../SeoMeta';
+import { EditorialMetaBar, FAQItem, FAQSection, PublicRouteFooter, SeoMeta } from '../SeoMeta';
 import { ArrowLeft, BookOpen, ShieldCheck, Building2, MessageCircle, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -31,11 +31,30 @@ const RESOURCES = [
   {
     title: 'AI Visibility & AEO Services (Pay After Result)',
     category: 'AEO & GEO Engine',
-    description: 'Tier 01: ₹15,000 one-time, pay after live verified result (₹0 advance). Tier 02: ₹25,000/month + ₹20,000 setup.',
+    description: 'Tier 01: ₹15,000 one-time, pay after live verified result (₹0 advance). Tier 02: ₹25,000/month + ₹20,000 setup (waived for Tier 01 clients).',
     href: '/ai-visibility',
     icon: Eye,
     label: 'Explore AEO plans'
   }
+];
+
+const BLOG_FAQS: FAQItem[] = [
+  {
+    question: 'What topics does the QuickKitAI Knowledge Hub cover?',
+    answer: 'The Knowledge Hub covers Indian real estate AI lead qualification, WhatsApp enquiry workflows, CRM integration boundaries, AEO/GEO technical visibility, and live before-and-after verification benchmarks.',
+  },
+  {
+    question: 'How do you verify the technical claims published in these guides?',
+    answer: 'Every claim is backed by live read-only diagnostics, JSON-LD validation logs, and timestamped before-and-after scoreboards on our Proof of Value page rather than unverified estimates.',
+  },
+  {
+    question: 'What is the current AEO Tier 01 and Tier 02 pricing?',
+    answer: 'Until 15 December 2026, Tier 01 is ₹15,000 one-time pay after live verified result (₹0 advance). Tier 02 is ₹25,000/month, and the ₹20,000 setup is waived for Tier 01 clients.',
+  },
+  {
+    question: 'Do your guides or services promise guaranteed rankings or leads?',
+    answer: 'We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.',
+  },
 ];
 
 export const Blog = () => {
@@ -47,6 +66,7 @@ export const Blog = () => {
         keywords="real estate AI guide India, property lead qualification, AI WhatsApp follow-up, real estate CRM automation, site visit workflow"
         canonical="https://quickkitai.com/blog"
         ogType="article"
+        faq={BLOG_FAQS}
       />
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#030712]/80 backdrop-blur-md border-b border-slate-800">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
@@ -84,6 +104,34 @@ export const Blog = () => {
           </p>
         </div>
 
+        <section className="mb-12 grid gap-5 md:grid-cols-3">
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="text-lg font-black text-white">What makes an AI guide useful?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              Useful automation guides show concrete field mappings, integration boundaries, fallback escalation rules, and measurable audit baselines instead of generic hype or unverified ROI percentages.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="text-lg font-black text-white">How do AEO and WhatsApp automation fit together?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              AEO improves how ChatGPT, Perplexity, and Google read your brand pages, while WhatsApp qualification captures resulting buyer enquiries and syncs structured intent into your CRM.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="text-lg font-black text-white">Which standards guide our documentation?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              We follow plain-language and risk transparency practices documented by{' '}
+              <a href="https://digital.gov/" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+                Digital.gov
+              </a>{' '}
+              and{' '}
+              <a href="https://www.nist.gov/ai" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">
+                NIST AI guidance
+              </a>.
+            </p>
+          </article>
+        </section>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {RESOURCES.map(({ title, category, description, href, icon: Icon, label }) => (
             <article key={href} className="group bg-slate-900/40 border border-slate-800 rounded-3xl p-7 hover:bg-slate-800/50 hover:border-slate-700 transition-colors">
@@ -99,12 +147,8 @@ export const Blog = () => {
             </article>
           ))}
         </div>
-        <section className="mt-12 rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-9">
-          <h2 className="text-2xl font-black text-white">What makes a useful AI automation resource?</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-            We focus on verifiable workflows, clear integration boundaries, human handoff, data protection, and measurable operating outcomes. A connector listed in a catalogue is not treated as a live production integration until it is tested for the client account.
-          </p>
-        </section>
+
+        <FAQSection items={BLOG_FAQS} heading="Frequently asked questions" />
       </main>
       <PublicRouteFooter />
     </div>

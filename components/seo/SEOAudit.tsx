@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EditorialMetaBar, PublicRouteFooter, SeoMeta } from '../SeoMeta';
+import { EditorialMetaBar, FAQItem, FAQSection, HowToData, HowToSection, PublicRouteFooter, SeoMeta } from '../SeoMeta';
 import {
   Globe, User, Megaphone, Bot, CheckCircle2, ArrowLeft,
   Key, FileText, Zap, Target, AlertTriangle, Check, X
@@ -333,6 +333,35 @@ const PerfectAdTab = () => (
   </div>
 );
 
+const AUDIT_HOWTO: HowToData = {
+  name: 'How to Complete a 3-Phase Technical SEO & AEO Audit',
+  description: 'A practical three-phase audit workflow covering crawl foundations, schema architecture, and ongoing verification.',
+  steps: [
+    'Verify Google Search Console, XML sitemap routes, robots.txt AI crawler access, and single-H1 semantic headings.',
+    'Deploy connected JSON-LD schema (@graph with Organization, WebPage, Article, BreadcrumbList, FAQPage, and HowTo) plus llms.txt.',
+    'Run DeepSEOAnalysis, AEO Toolkit, and WebCrawler Pro before-and-after verification checks and archive timestamped reports.',
+  ],
+};
+
+const AUDIT_FAQS: FAQItem[] = [
+  {
+    question: 'What does this technical SEO and AEO audit check?',
+    answer: 'It checks XML sitemap integrity, robots.txt AI crawler permissions, single-H1 HTML structure, title and meta description lengths, JSON-LD @graph validity, and answer-ready BLUF content blocks.',
+  },
+  {
+    question: 'How is the QuickKitAI audit verified?',
+    answer: 'All fixes are verified live with before-and-after runs across DeepSEOAnalysis (89→99), AEO Toolkit (88→97), and WebCrawler Pro (SEO 85→100, GEO 15→70), published on our Proof of Value scoreboard.',
+  },
+  {
+    question: 'What does Tier 01 cost if you implement these fixes for our site?',
+    answer: 'Tier 01 is ₹15,000 one-time, pay after live verified result (₹0 advance) until 15 December 2026. If you continue to Tier 02 (₹25,000/month), the ₹20,000 Tier 02 setup fee is waived.',
+  },
+  {
+    question: 'Does passing a technical audit guarantee top Google or AI rankings?',
+    answer: 'We do not guarantee rankings, citations, leads or revenue. We guarantee the work, verified live with before-and-after reports.',
+  },
+];
+
 // ─── Main Export ──────────────────────────────────────────────────────────────
 export const SEOAudit = () => {
   const [topTab, setTopTab] = useState<TopTab>('issues');
@@ -349,6 +378,8 @@ export const SEOAudit = () => {
         keywords="quickkit ai seo audit 2026, ai agents for business, aeo audit, quickkit seo strategy, ai crm seo, structured data audit"
         canonical="https://quickkitai.com/seo-audit"
         ogType="article"
+        faq={AUDIT_FAQS}
+        howTo={AUDIT_HOWTO}
       />
       {/* ── Nav ── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#030712]/90 backdrop-blur-lg border-b border-slate-800">
@@ -368,7 +399,7 @@ export const SEOAudit = () => {
       {/* ── Header ── */}
       <div className="pt-20 pb-6 border-b border-slate-800">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-          <p className="font-mono text-[10px] text-slate-500 uppercase tracking-[0.3em] mb-2">QUICKKITAI.COM — LAST UPDATED 27 NOV 2026</p>
+          <p className="font-mono text-[10px] text-slate-500 uppercase tracking-[0.3em] mb-2">QUICKKITAI.COM — LAST UPDATED 29 NOV 2026</p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-none">
             <span className="text-cyan-400">QuickKit AI</span>
             <span className="text-slate-600"> — </span>
@@ -458,6 +489,39 @@ export const SEOAudit = () => {
         {topTab === 'issues' && subTab === 'action-plan' && <ActionPlanTab />}
         {topTab === 'issues' && subTab === 'ai-agent-seo' && <AIAgentSEOTab />}
         {topTab === 'perfect-ad' && <PerfectAdTab />}
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3 font-sans">
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 className="text-base font-black text-white">What does Phase 1 fix first?</h2>
+            <p className="mt-2 text-xs leading-6 text-slate-300">
+              Phase 1 eliminates indexing blockers: sitemap submission, AI bot directives in robots.txt, duplicate titles, broken links, and slow server TTFB latency.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 className="text-base font-black text-white">Why does Phase 2 focus on JSON-LD @graph?</h2>
+            <p className="mt-2 text-xs leading-6 text-slate-300">
+              Connected Organization, WebPage, Article, FAQPage, and HowTo entities link your brand unambiguously across Google Rich Results and LLM crawlers.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <h2 className="text-base font-black text-white">Which external standards apply?</h2>
+            <p className="mt-2 text-xs leading-6 text-slate-300">
+              Audit checks follow{' '}
+              <a href="https://digital.gov/" target="_blank" rel="noopener noreferrer" className="text-amber-300 underline">
+                Digital.gov usability guidance
+              </a>{' '}
+              and{' '}
+              <a href="https://www.ftc.gov/business-guidance" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">
+                FTC truthful-claim rules
+              </a>.
+            </p>
+          </article>
+        </div>
+
+        <div className="font-sans">
+          <HowToSection howTo={AUDIT_HOWTO} />
+          <FAQSection items={AUDIT_FAQS} heading="Frequently asked questions" />
+        </div>
       </main>
 
       <div className="font-sans">

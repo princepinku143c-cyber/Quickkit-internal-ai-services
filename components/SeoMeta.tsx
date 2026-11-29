@@ -7,6 +7,17 @@ export interface BreadcrumbItem {
   url: string;
 }
 
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface HowToData {
+  name: string;
+  description: string;
+  steps: string[];
+}
+
 interface SeoMetaProps {
   title: string;
   description: string;
@@ -22,10 +33,12 @@ interface SeoMetaProps {
   authorUrl?: string;
   breadcrumbs?: BreadcrumbItem[];
   includeArticle?: boolean;
+  faq?: FAQItem[];
+  howTo?: HowToData;
 }
 
 const DEFAULT_DATE_PUBLISHED = '2026-11-18T12:00:00+05:30';
-const DEFAULT_DATE_MODIFIED = '2026-11-27T18:00:00+05:30';
+const DEFAULT_DATE_MODIFIED = '2026-11-29T09:00:00+05:30';
 
 export const PUBLIC_SITEMAP_LINKS: { label: string; to: string }[] = [
   { label: 'Home', to: '/' },
@@ -56,6 +69,18 @@ export const AUTHORITATIVE_DOCS_LINKS: { label: string; href: string }[] = [
   {
     label: 'llms.txt Specification (llmstxt.org)',
     href: 'https://llmstxt.org/',
+  },
+  {
+    label: 'U.S. Digital.gov Plain-Language & Accessibility Guides',
+    href: 'https://digital.gov/',
+  },
+  {
+    label: 'NIST Artificial Intelligence Risk Management Framework',
+    href: 'https://www.nist.gov/ai',
+  },
+  {
+    label: 'FTC Business Guidance on Truthful Advertising',
+    href: 'https://www.ftc.gov/business-guidance',
   },
 ];
 
@@ -99,6 +124,8 @@ export const SeoMeta: React.FC<SeoMetaProps> = ({
   authorUrl = 'https://quickkitai.com/about',
   breadcrumbs,
   includeArticle = true,
+  faq,
+  howTo,
 }) => {
   const siteName = 'Raja AI Systems';
   const defaultOgImage = ogImage || 'https://quickkitai.com/og-image.png';
@@ -172,6 +199,35 @@ export const SeoMeta: React.FC<SeoMetaProps> = ({
     })),
   };
 
+  const faqSchema =
+    faq && faq.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        }
+      : null;
+
+  const howToSchema =
+    howTo && howTo.steps.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: howTo.name,
+          description: howTo.description,
+          step: howTo.steps.map((text, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            name: `Step ${idx + 1}`,
+            text,
+          })),
+        }
+      : null;
+
   return (
     <Helmet>
       <title>{fullTitle}</title>
@@ -198,6 +254,12 @@ export const SeoMeta: React.FC<SeoMetaProps> = ({
       {articleSchema && (
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       )}
+      {faqSchema && (
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      )}
+      {howToSchema && (
+        <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+      )}
       {schemaObj && (
         <script type="application/ld+json">{JSON.stringify(schemaObj)}</script>
       )}
@@ -207,7 +269,7 @@ export const SeoMeta: React.FC<SeoMetaProps> = ({
 
 export const EditorialMetaBar: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400 ${className}`}>
-    <span className="font-semibold text-slate-300">Last updated: 27 Nov 2026</span>
+    <span className="font-semibold text-slate-300">Last updated: 29 Nov 2026</span>
     <span aria-hidden="true">·</span>
     <span>
       Author:{' '}
@@ -216,6 +278,55 @@ export const EditorialMetaBar: React.FC<{ className?: string }> = ({ className =
       </Link>
     </span>
   </div>
+);
+
+export const ProtectedEmail: React.FC<{ className?: string }> = ({ className = 'text-amber-300 underline underline-offset-4' }) => {
+  const handleEmailClick = () => {
+    const address = ['admin', 'quickkitai.com'].join('@');
+    window.location.href = `mailto:${address}?subject=QuickKitAI%20%2F%20Raja%20AI%20Systems%20Enquiry`;
+  };
+  return (
+    <button type="button" onClick={handleEmailClick} className={`inline font-semibold cursor-pointer bg-transparent border-0 p-0 ${className}`}>
+      <span>admin</span>
+      <span aria-hidden="true">&#64;</span>
+      <span>quickkitai.com</span>
+    </button>
+  );
+};
+
+export const FAQSection: React.FC<{ items: FAQItem[]; heading?: string }> = ({
+  items,
+  heading = 'Frequently asked questions',
+}) => (
+  <section className="mt-14 rounded-3xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+    <h2 className="text-2xl font-black text-white">{heading}</h2>
+    <div className="mt-6 space-y-4">
+      {items.map(({ question, answer }) => (
+        <article key={question} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <h3 className="text-base font-bold text-white md:text-lg">{question}</h3>
+          <p className="mt-2 text-sm leading-7 text-slate-300">{answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+
+export const HowToSection: React.FC<{ howTo: HowToData }> = ({ howTo }) => (
+  <section className="mt-12 rounded-3xl border border-emerald-400/20 bg-emerald-400/[0.04] p-6 md:p-8">
+    <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">Step-by-Step Workflow</p>
+    <h2 className="mt-2 text-2xl font-black text-white">{howTo.name}</h2>
+    <p className="mt-2 text-sm leading-6 text-slate-300">{howTo.description}</p>
+    <ol className="mt-5 space-y-3">
+      {howTo.steps.map((step, idx) => (
+        <li key={step} className="flex gap-3 rounded-xl border border-white/10 bg-black/20 p-4 text-sm text-slate-200">
+          <span className="font-mono text-xs font-black text-emerald-300 shrink-0 mt-0.5">
+            {String(idx + 1).padStart(2, '0')}.
+          </span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
 );
 
 export const PublicRouteFooter: React.FC = () => (
@@ -233,7 +344,7 @@ export const PublicRouteFooter: React.FC = () => (
           </nav>
         </div>
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-white">Technical Standards &amp; References</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-white">Technical Standards &amp; Official Citations</p>
           <ul className="mt-4 space-y-2 text-xs">
             {AUTHORITATIVE_DOCS_LINKS.map(doc => (
               <li key={doc.href}>
@@ -241,7 +352,7 @@ export const PublicRouteFooter: React.FC = () => (
                   href={doc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-300 underline underline-offset-4 hover:text-emerald-300"
+                  className="text-slate-300 underline-offset-4 hover:text-emerald-300 hover:underline"
                 >
                   {doc.label}
                 </a>
@@ -252,7 +363,7 @@ export const PublicRouteFooter: React.FC = () => (
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500">
         <span>© 2026 Raja AI Systems (QuickKitAI) · India</span>
-        <span>Last updated: 27 Nov 2026 · Authored by Prince (Raja)</span>
+        <span>Last updated: 29 Nov 2026 · Authored by Prince (Raja)</span>
       </div>
     </div>
   </footer>
