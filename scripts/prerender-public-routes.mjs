@@ -191,21 +191,24 @@ const pages = [
       },
     ],
     bodyHtml: `
-<section>
-  <h2>Verified Audit Scoreboard (27 November 2026 Before vs After)</h2>
-  <p>Every score below comes from real third-party diagnostic runs executed on 27 November 2026 against <code>https://quickkitai.com</code>, with public report links or direct re-run tool URLs:</p>
+  <section>
+  <h2>Verified Audit Scoreboard (27 Nov Baseline &amp; 29 Nov 2026 Boost Round 2)</h2>
+  <p>Every score below comes from real third-party diagnostic runs executed on 27 November 2026 and Boost Round 2 on 29 November 2026 against <code>https://quickkitai.com</code>, with live public scan links or direct re-run tool URLs:</p>
   <table>
-    <caption>Audit Scoreboard comparing 27 Nov 2026 Before and After technical runs</caption>
+    <caption>Audit Scoreboard comparing 27 Nov 2026 Before/After and 29 Nov 2026 Boost Round 2 runs</caption>
     <thead>
       <tr><th>Tool</th><th>Score</th><th>Date</th><th>Report</th><th>Status</th></tr>
     </thead>
     <tbody>
       <tr><th>DeepSEOAnalysis (Before)</th><td>89 / 100 (AI Vis 73 / 100)</td><td>27 Nov 2026</td><td><a href="https://deepseoanalysis.com/report/TcUilfilR5lb" rel="noopener noreferrer">TcUilfilR5lb</a></td><td>Baseline Recorded</td></tr>
-      <tr><th>DeepSEOAnalysis (After)</th><td>99 / 100 (AI Vis 94 / 100)</td><td>27 Nov 2026</td><td><a href="https://deepseoanalysis.com/report/xkKxi_u03qpV" rel="noopener noreferrer">xkKxi_u03qpV</a></td><td>Verified (+10 SEO / +21 AI Vis) · <a href="https://deepseoanalysis.com/" rel="noopener noreferrer">Re-run</a></td></tr>
+      <tr><th>DeepSEOAnalysis (After R1)</th><td>99 / 100 (AI Vis 94 / 100)</td><td>27 Nov 2026</td><td><a href="https://deepseoanalysis.com/report/xkKxi_u03qpV" rel="noopener noreferrer">xkKxi_u03qpV</a></td><td>Round 1 Verified (+10 SEO / +21 AI Vis)</td></tr>
+      <tr><th>DeepSEOAnalysis (Round 2)</th><td>100 / 100 (AI Vis 99 / 100)</td><td>29 Nov 2026</td><td><a href="https://deepseoanalysis.com/report/9NRBC9Otde5q" rel="noopener noreferrer">9NRBC9Otde5q</a></td><td>Boost Round 2 Verified · <a href="https://deepseoanalysis.com/" rel="noopener noreferrer">Re-run</a></td></tr>
       <tr><th>AEO Toolkit (Before)</th><td>88 / 100 (Grade B)</td><td>27 Nov 2026</td><td>PDF report — Re-run required (no shareable URL)</td><td>Baseline PDF · <a href="https://lucas.advancelabs.dev/tools/audit" rel="noopener noreferrer">Re-run tool</a></td></tr>
-      <tr><th>AEO Toolkit (After)</th><td>97 / 100 (Grade A)</td><td>27 Nov 2026</td><td>PDF report — Re-run required (no shareable URL)</td><td>Verified Grade A · <a href="https://lucas.advancelabs.dev/tools/audit" rel="noopener noreferrer">Re-run tool</a></td></tr>
-      <tr><th>WebCrawler Pro (Before)</th><td>SEO 85, AEO 100/56 site-wide, GEO 15</td><td>27 Nov 2026</td><td><a href="https://webcrawler.pro/report/be9fdf2d-20261127-122704" rel="noopener noreferrer">be9fdf2d-20261127-122704</a></td><td>Baseline Recorded</td></tr>
-      <tr><th>WebCrawler Pro (After)</th><td>SEO 100, AEO 100/56 site-wide, GEO 70</td><td>27 Nov 2026</td><td><a href="https://webcrawler.pro/report/f0463973-20261127-134152" rel="noopener noreferrer">f0463973-20261127-134152</a></td><td>Verified (+15 SEO / +55 GEO) · <a href="https://webcrawler.pro/" rel="noopener noreferrer">Re-run</a></td></tr>
+      <tr><th>AEO Toolkit (After R1)</th><td>97 / 100 (Grade A)</td><td>27 Nov 2026</td><td>PDF report — Re-run required (no shareable URL)</td><td>Round 1 Grade A · <a href="https://lucas.advancelabs.dev/tools/audit" rel="noopener noreferrer">Re-run tool</a></td></tr>
+      <tr><th>AEO Toolkit (Round 2)</th><td>100 / 100 (Grade A · 44/44 passed, 20 pages)</td><td>29 Nov 2026</td><td>PDF report — Re-run required (no shareable URL)</td><td>Boost Round 2 100/100 · <a href="https://lucas.advancelabs.dev/tools/audit" rel="noopener noreferrer">Re-run tool</a></td></tr>
+      <tr><th>WebCrawler Pro (Before)</th><td>SEO 85, AEO 100/56 site-wide, GEO 15</td><td>27 Nov 2026</td><td><a href="https://webcrawler.pro/app/?scan=be9fdf2d-20261127-122704" rel="noopener noreferrer">be9fdf2d-20261127-122704</a></td><td>Baseline Recorded</td></tr>
+      <tr><th>WebCrawler Pro (After R1)</th><td>SEO 100, AEO 100/56 site-wide, GEO 70</td><td>27 Nov 2026</td><td><a href="https://webcrawler.pro/app/?scan=f0463973-20261127-134152" rel="noopener noreferrer">f0463973-20261127-134152</a></td><td>Round 1 Verified (+15 SEO / +55 GEO)</td></tr>
+      <tr><th>WebCrawler Pro (Round 2)</th><td>Site-wide SEO 100, AEO 98, GEO 86 (Homepage 100/100/85, 14 pages)</td><td>29 Nov 2026</td><td><a href="https://webcrawler.pro/app/?scan=fa5fe373-20261129-033339" rel="noopener noreferrer">fa5fe373-20261129-033339</a></td><td>Boost Round 2 Verified · <a href="https://webcrawler.pro/" rel="noopener noreferrer">Re-run</a></td></tr>
     </tbody>
   </table>
 </section>
@@ -789,7 +792,7 @@ const pages = [
       'Privacy policy for QuickKitAI and Raja AI Systems covering website enquiries, client portal data handling, and connected third-party services.',
     keywords:
       'Raja AI Systems privacy policy, QuickKitAI data handling, enquiry privacy, WhatsApp CRM privacy',
-    heading: 'Privacy Policy',
+    heading: 'QuickKitAI Privacy Policy for Client & Lead Data',
     tldr: 'QuickKitAI collects only the enquiry, authentication, and technical diagnostic data required to deliver requested AEO audits or managed AI workflows. We never sell personal data, retain standard enquiry logs for 30 to 90 days, and fulfill deletion requests to <!--email_off-->admin@quickkitai.com<!--/email_off--> within 7 business days.',
     summary:
       'Privacy disclosures for quickkitai.com covering website enquiry forms, authenticated client portals, operational telemetry, third-party APIs, and data deletion requests.',

@@ -199,7 +199,7 @@ export const LegalPages = () => {
 
         <section id="privacy" className="space-y-8">
           <div className="flex items-center gap-4 text-blue-500 mb-2"><Shield className="w-8 h-8" /><span className="text-xs font-black uppercase tracking-[0.3em]">Privacy</span></div>
-          {activeKey === 'privacy' ? <h1 className={headingClass}>Privacy Policy</h1> : <h2 className={headingClass}>Privacy Policy</h2>}
+          {activeKey === 'privacy' ? <h1 className={headingClass}>QuickKitAI Privacy Policy for Client &amp; Lead Data</h1> : <h2 className={headingClass}>QuickKitAI Privacy Policy for Client &amp; Lead Data</h2>}
           <div className="space-y-6 leading-relaxed text-lg">
             <p>Raja AI Systems collects only information reasonably required to provide, configure and support its services, such as contact details, business requirements and information explicitly supplied for connected workflows.</p>
             <p>We use appropriate technical and organizational safeguards to protect customer information. We do not sell customer data.</p>

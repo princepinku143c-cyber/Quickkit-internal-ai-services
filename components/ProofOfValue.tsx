@@ -8,33 +8,81 @@ const metrics = [
   ['Structured data', '100/100', 'Connected @graph JSON-LD validation'],
   ['Entity clarity', '100/100', 'Organization, canonical and sameAs check'],
   ['Answer-ready structure', '100/100', 'Question headings and 40–60w BLUF answers'],
-  ['DeepSEOAnalysis & AI Visibility', '89 → 99 / 73 → 94', '27 Nov 2026 Before vs After runs'],
+  ['Boost Round 2 DeepSEOAnalysis', '100/100 (AI Vis 99/100)', '29 Nov 2026 live verified report (9NRBC9Otde5q)'],
 ];
 
-const SCOREBOARD_ROWS = [
+interface ScoreboardRow {
+  tool: string;
+  score: string;
+  date: string;
+  links: { label: string; href: string }[];
+  note?: string;
+  status: string;
+  rerunUrl: string;
+  rerunLabel: string;
+}
+
+const SCOREBOARD_ROWS: ScoreboardRow[] = [
   {
-    tool: 'DeepSEOAnalysis (Before -> After)',
+    tool: 'DeepSEOAnalysis (27 Nov Before -> After)',
     score: '89 -> 99 · AI Vis 73 -> 94',
     date: '27 Nov 2026',
-    report: 'Reports: TcUilfilR5lb & xkKxi_u03qpV',
+    links: [
+      { label: 'TcUilfilR5lb', href: 'https://deepseoanalysis.com/report/TcUilfilR5lb' },
+      { label: 'xkKxi_u03qpV', href: 'https://deepseoanalysis.com/report/xkKxi_u03qpV' },
+    ],
     status: 'Verified live',
     rerunUrl: 'https://deepseoanalysis.com/',
     rerunLabel: 'Re-run on deepseoanalysis.com',
   },
   {
-    tool: 'AEO Toolkit (Before -> After)',
+    tool: 'DeepSEOAnalysis (Boost Round 2)',
+    score: 'Overall 100/100 · AI Visibility 99/100',
+    date: '29 Nov 2026',
+    links: [{ label: '9NRBC9Otde5q', href: 'https://deepseoanalysis.com/report/9NRBC9Otde5q' }],
+    status: 'Verified live',
+    rerunUrl: 'https://deepseoanalysis.com/',
+    rerunLabel: 'Re-run on deepseoanalysis.com',
+  },
+  {
+    tool: 'AEO Toolkit (27 Nov Before -> After)',
     score: '88 Grade B -> 97 Grade A',
     date: '27 Nov 2026',
-    report: 'PDF report — Re-run required (no shareable URL)',
+    links: [],
+    note: 'PDF report — Re-run required (no shareable URL)',
     status: 'Re-run required',
     rerunUrl: 'https://lucas.advancelabs.dev/tools/audit',
     rerunLabel: 'Re-run on lucas.advancelabs.dev',
   },
   {
-    tool: 'WebCrawler Pro (Before -> After)',
+    tool: 'AEO Toolkit (Boost Round 2)',
+    score: '100/100, Grade A (44/44 passed, 20 pages)',
+    date: '29 Nov 2026',
+    links: [],
+    note: 'PDF report — Re-run required (no shareable URL)',
+    status: 'Verified live',
+    rerunUrl: 'https://lucas.advancelabs.dev/tools/audit',
+    rerunLabel: 'Re-run on lucas.advancelabs.dev',
+  },
+  {
+    tool: 'WebCrawler Pro (27 Nov Before -> After)',
     score: 'SEO 85 -> 100 · AEO 100/56 site-wide · GEO 15 -> 70',
     date: '27 Nov 2026',
-    report: 'Reports: be9fdf2d-20261127-122704 & f0463973-20261127-134152',
+    links: [
+      { label: 'be9fdf2d-20261127-122704', href: 'https://webcrawler.pro/app/?scan=be9fdf2d-20261127-122704' },
+      { label: 'f0463973-20261127-134152', href: 'https://webcrawler.pro/app/?scan=f0463973-20261127-134152' },
+    ],
+    status: 'Verified live',
+    rerunUrl: 'https://webcrawler.pro/',
+    rerunLabel: 'Re-run on webcrawler.pro',
+  },
+  {
+    tool: 'WebCrawler Pro (Boost Round 2)',
+    score: 'Site-wide SEO 100 · AEO 98 · GEO 86 (Homepage 100/100/85, 14 pages)',
+    date: '29 Nov 2026',
+    links: [
+      { label: 'fa5fe373-20261129-033339', href: 'https://webcrawler.pro/app/?scan=fa5fe373-20261129-033339' },
+    ],
     status: 'Verified live',
     rerunUrl: 'https://webcrawler.pro/',
     rerunLabel: 'Re-run on webcrawler.pro',
@@ -54,8 +102,8 @@ const PROOF_HOWTO: HowToData = {
 
 const PROOF_FAQS: FAQItem[] = [
   {
-    question: 'What did the 27 November 2026 before-and-after audits show?',
-    answer: 'Across independent runs on 27 Nov 2026, DeepSEOAnalysis improved from 89 to 99 (AI Visibility 73 to 94), AEO Toolkit improved from 88 Grade B to 97 Grade A, and WebCrawler Pro improved SEO from 85 to 100 and GEO from 15 to 70.',
+    question: 'What did the 27 Nov and 29 Nov 2026 before-and-after audits show?',
+    answer: 'On 27 Nov 2026, DeepSEOAnalysis rose 89→99 (AI Vis 73→94), AEO Toolkit rose 88 Grade B→97 Grade A, and WebCrawler Pro rose SEO 85→100 and GEO 15→70. On 29 Nov 2026 (Boost Round 2), DeepSEOAnalysis reached 100/100 (AI Vis 99/100), AEO Toolkit reached 100/100 Grade A (44/44 passed), and WebCrawler Pro reached site-wide SEO 100 / AEO 98 / GEO 86.',
   },
   {
     question: 'Why does AEO Toolkit show "Re-run required (no shareable URL)"?',
@@ -89,28 +137,28 @@ export const ProofOfValue: React.FC = () => (
         <p className="mt-12 text-xs font-black uppercase tracking-[.25em] text-emerald-300">Evidence-first pilot proof</p>
         <h1 className="mt-4 max-w-4xl text-4xl font-black tracking-tight text-white md:text-6xl">Proof of value for AI automation and AI visibility</h1>
         <EditorialMetaBar className="mt-4" />
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Raja AI Systems separates verified technical execution from business outcome claims. Below are the exact 27 Nov 2026 before-and-after audit runs alongside live re-run links.</p>
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Raja AI Systems separates verified technical execution from business outcome claims. Below are the exact 27 Nov and 29 Nov 2026 before-and-after audit runs alongside clickable report links.</p>
 
         <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-5">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300">TL;DR — Verified Audit Evidence</p>
           <p className="mt-2 text-sm leading-6 text-slate-200">
-            On 27 Nov 2026, live audits recorded DeepSEOAnalysis 89→99 (AI Vis 73→94), AEO Toolkit 88 Grade B→97 Grade A, and WebCrawler Pro SEO 85→100 &amp; GEO 15→70. Business ROI metrics remain marked pending until verified in a client pilot.
+            Boost Round 2 live audits on 29 Nov 2026 recorded DeepSEOAnalysis 100/100 (AI Vis 99/100), AEO Toolkit 100/100 Grade A (44/44 passed across 20 pages), and WebCrawler Pro site-wide SEO 100, AEO 98, GEO 86 (Homepage 100/100/85 across 14 pages). Business ROI metrics remain marked pending until verified in a client pilot.
           </p>
         </div>
 
         <section className="mt-12">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.22em] text-amber-300">Verified Audit Scoreboard · 27 Nov 2026</p>
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-amber-300">Verified Audit Scoreboard · 27 Nov &amp; 29 Nov 2026</p>
               <h2 className="mt-1 text-2xl font-black text-white md:text-3xl">What do third-party audit tools measure before and after deployment?</h2>
             </div>
           </div>
           <p className="mb-5 max-w-4xl text-sm leading-6 text-slate-300">
-            Independent third-party tools evaluate HTML semantics, schema @graph integrity, llms.txt readiness, and generative citation signals on live production URLs. Every run below records exact before-and-after scores, report IDs, and direct links so anyone can re-run verification independently.
+            Independent third-party tools evaluate HTML semantics, schema @graph integrity, llms.txt readiness, and generative citation signals on live production URLs. Every run below records exact before-and-after scores, verifiable scan links, and re-run URLs.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-amber-300/25 bg-white/[0.03]">
             <table className="w-full min-w-[780px] text-left text-sm">
-              <caption className="sr-only">Verified Audit Scoreboard on 27 Nov 2026</caption>
+              <caption className="sr-only">Verified Audit Scoreboard on 27 Nov and 29 Nov 2026</caption>
               <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="px-5 py-4">Tool</th>
@@ -127,7 +175,22 @@ export const ProofOfValue: React.FC = () => (
                     <td className="px-5 py-4 font-semibold text-emerald-300">{row.score}</td>
                     <td className="px-5 py-4 text-slate-300">{row.date}</td>
                     <td className="px-5 py-4 text-slate-300">
-                      <div>{row.report}</div>
+                      {row.links.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {row.links.map((l) => (
+                            <a
+                              key={l.href}
+                              href={l.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-300 underline hover:text-emerald-200"
+                            >
+                              {l.label} <ExternalLink size={11} />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {row.note && <div>{row.note}</div>}
                       <a
                         href={row.rerunUrl}
                         target="_blank"
@@ -154,8 +217,8 @@ export const ProofOfValue: React.FC = () => (
         </section>
 
         <section className="mt-12 grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl border border-emerald-300/20 bg-emerald-300/[.06] p-6"><p className="text-xs font-bold uppercase tracking-wider text-emerald-300">DeepSEOAnalysis</p><p className="mt-3 text-5xl font-black text-white">99/100</p><p className="mt-3 text-sm leading-6 text-slate-400">Improved from 89 to 99 (AI Vis 73 to 94) on 27 Nov 2026.</p></div>
-          <div className="rounded-2xl border border-white/10 bg-white/[.03] p-6"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">WebCrawler Pro SEO</p><p className="mt-3 text-5xl font-black text-white">100</p><p className="mt-3 text-sm leading-6 text-slate-400">SEO 85→100, AEO 100/56 site-wide, GEO 15→70 on 27 Nov 2026.</p></div>
+          <div className="rounded-2xl border border-emerald-300/20 bg-emerald-300/[.06] p-6"><p className="text-xs font-bold uppercase tracking-wider text-emerald-300">DeepSEOAnalysis (29 Nov)</p><p className="mt-3 text-5xl font-black text-white">100/100</p><p className="mt-3 text-sm leading-6 text-slate-400">Overall 100/100 &amp; AI Visibility 99/100 (Report 9NRBC9Otde5q).</p></div>
+          <div className="rounded-2xl border border-white/10 bg-white/[.03] p-6"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">WebCrawler Pro (29 Nov)</p><p className="mt-3 text-5xl font-black text-white">100 / 98 / 86</p><p className="mt-3 text-sm leading-6 text-slate-400">Site-wide SEO 100, AEO 98, GEO 86 across 14 pages (Homepage 100/100/85).</p></div>
           <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[.06] p-6"><p className="text-xs font-bold uppercase tracking-wider text-amber-300">Business outcome proof</p><p className="mt-3 text-5xl font-black text-white">Pending</p><p className="mt-3 text-sm leading-6 text-slate-400">Lead, booking, revenue and time-saved metrics require a controlled pilot.</p></div>
         </section>
 

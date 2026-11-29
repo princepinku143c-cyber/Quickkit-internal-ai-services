@@ -118,12 +118,20 @@ for (const [path, title] of pages) {
     '30 nov',
     'locked for life',
     'lifetime lock',
+    'webcrawler.pro/report/',
   ]) {
     assert.ok(!html.toLowerCase().includes(banned), `${path} contains prohibited/stale wording: ${banned}`);
   }
 
   for (const routeHref of sitemapPaths) {
     assert.ok(html.includes(`href="${routeHref}"`), `${path} must link to sitemap route ${routeHref}`);
+  }
+
+  if (path === 'privacy') {
+    assert.ok(
+      html.includes('<h1>QuickKitAI Privacy Policy for Client &amp; Lead Data</h1>'),
+      'privacy must use clear topic+entity H1 heading'
+    );
   }
 
   if (path === 'ai-visibility') {
@@ -140,8 +148,12 @@ for (const [path, title] of pages) {
     for (const token of [
       'TcUilfilR5lb',
       'xkKxi_u03qpV',
-      'be9fdf2d-20261127-122704',
-      'f0463973-20261127-134152',
+      '9NRBC9Otde5q',
+      'https://deepseoanalysis.com/report/9NRBC9Otde5q',
+      'https://webcrawler.pro/app/?scan=be9fdf2d-20261127-122704',
+      'https://webcrawler.pro/app/?scan=f0463973-20261127-134152',
+      'https://webcrawler.pro/app/?scan=fa5fe373-20261129-033339',
+      '44/44 passed',
       'Re-run required',
       'https://deepseoanalysis.com/',
       'https://lucas.advancelabs.dev/tools/audit',
