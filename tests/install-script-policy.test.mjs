@@ -9,8 +9,11 @@ const nestedLock = JSON.parse(await readFile(new URL("../quickkit-automation-age
 const approvals = manifest.allowScripts ?? {};
 assert.deepEqual(
   approvals,
-  { "@google/genai@1.52.0": true },
-  "Only the reviewed no-op @google/genai preinstall may be approved, pinned to the exact locked version.",
+  {
+    "@google/genai@1.52.0": true,
+    "protobufjs@7.6.6": true,
+  },
+  "Only the reviewed no-op @google/genai preinstall and read-only protobufjs@7.6.6 compatibility check may be approved, pinned to exact locked versions.",
 );
 
 const genai = lock.packages?.["node_modules/@google/genai"];
@@ -19,7 +22,15 @@ assert.equal(genai?.hasInstallScript, true);
 assert.match(genai?.resolved ?? "", /^https:\/\/registry\.npmjs\.org\/@google\/genai\/-/);
 assert.match(genai?.integrity ?? "", /^sha512-/);
 
-for (const packageName of ["@firebase/util", "esbuild", "protobufjs"]) {
+// Reviewed upstream protobufjs v7.6.6 scripts/postinstall.js (blob bf4ff454c2d4cf85eae741a36d14c1420ddd9774):
+// it reads package metadata and may print a compatibility warning to stderr; it performs no network access or file writes.
+const protobufjs = lock.packages?.["node_modules/protobufjs"];
+assert.equal(protobufjs?.version, "7.6.6");
+assert.equal(protobufjs?.hasInstallScript, true);
+assert.match(protobufjs?.resolved ?? "", /^https:\/\/registry\\.npmjs\\.org\\/protobufjs\\/-/);
+assert.match(protobufjs?.integrity ?? "", /^sha512-/);
+
+for (const packageName of ["@firebase/util", "esbuild"]) {
   assert.ok(
     !Object.keys(approvals).some((entry) => entry === packageName || entry.startsWith(packageName + "@")),
     `${packageName} must remain unapproved until its install script is reviewed.`,
@@ -38,7 +49,6 @@ const unapprovedScriptPackages = {
   "@firebase/util": "1.15.3",
   esbuild: "0.25.12",
   fsevents: "2.3.3",
-  protobufjs: "7.6.6",
 };
 
 for (const [packageName, version] of Object.entries(unapprovedScriptPackages)) {
@@ -56,6 +66,14 @@ for (const [packageName, version] of Object.entries(unapprovedScriptPackages)) {
   }
 }
 
+
+const nestedProtobufjs = nestedLock.packages?.["node_modules/protobufjs"];
+assert.equal(nestedProtobufjs?.version, "7.6.6");
+assert.equal(nestedProtobufjs?.hasInstallScript, true);
+assert.ok(
+  !Object.keys(nestedApprovals).some((approval) => approval === "protobufjs" || approval.startsWith("protobufjs@")),
+  "The nested app must keep protobufjs unapproved because its install path uses --ignore-scripts.",
+);
 
 const deploymentWorkflow = await readFile(
   new URL("../.github/workflows/deploy.yml", import.meta.url),
