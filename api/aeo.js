@@ -2,7 +2,7 @@ import admin from "./_lib/firebaseAdmin.js";
 import { checkRateLimit } from "./_lib/security.js";
 import { isPlainObject, payloadTooLarge, safeText } from "./_lib/input.js";
 
-// AEO requires an explicit supported OpenCode Console/Go chat endpoint and model.
+// AEO requires an explicit supported OpenCode Console/Go endpoint and exact model allowlist.
 // It never falls back to a legacy provider route or an unapproved free-tier model.
 const OPEN_CODE_ENDPOINT_PATHS = new Set([
   "/inference/openai/v1/chat/completions",
@@ -13,7 +13,24 @@ const OPEN_CODE_MODEL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/;
 function getOpenCodeProviderConfig(env) {
   const endpoint = typeof env.OPENCODE_API_ENDPOINT === "string" ? env.OPENCODE_API_ENDPOINT.trim() : "";
   const model = typeof env.OPENCODE_MODEL === "string" ? env.OPENCODE_MODEL.trim() : "";
-  if (!endpoint || !model || !OPEN_CODE_MODEL_PATTERN.test(model)) return null;
+  const allowedModelsValue = typeof env.OPENCODE_ALLOWED_MODELS === "string"
+    ? env.OPENCODE_ALLOWED_MODELS.trim()
+    : "";
+  if (
+    !endpoint
+    || !model
+    || !OPEN_CODE_MODEL_PATTERN.test(model)
+    || !allowedModelsValue
+    || allowedModelsValue.length > 2048
+  ) return null;
+
+  const allowedModels = allowedModelsValue.split(",").map((value) => value.trim()).filter(Boolean);
+  if (
+    allowedModels.length === 0
+    || allowedModels.length > 20
+    || allowedModels.some((allowedModel) => !OPEN_CODE_MODEL_PATTERN.test(allowedModel))
+    || !allowedModels.includes(model)
+  ) return null;
   if (model.toLowerCase() === "deepseek-v4-flash-free") return null;
 
   let parsed;
