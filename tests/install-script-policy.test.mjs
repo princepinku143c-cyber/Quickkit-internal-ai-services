@@ -27,7 +27,7 @@ assert.match(genai?.integrity ?? "", /^sha512-/);
 const protobufjs = lock.packages?.["node_modules/protobufjs"];
 assert.equal(protobufjs?.version, "7.6.6");
 assert.equal(protobufjs?.hasInstallScript, true);
-assert.match(protobufjs?.resolved ?? "", /^https:\/\/registry\\.npmjs\\.org\\/protobufjs\\/-/);
+assert.ok(protobufjs?.resolved?.startsWith("https://registry.npmjs.org/protobufjs/-"));
 assert.match(protobufjs?.integrity ?? "", /^sha512-/);
 
 for (const packageName of ["@firebase/util", "esbuild"]) {
