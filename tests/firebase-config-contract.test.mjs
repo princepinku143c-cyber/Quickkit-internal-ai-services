@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { getMissingFirebaseClientConfig, isFirebaseClientConfigComplete } from "../lib/firebaseConfig.js";
+import { validateFirebaseBuildEnvironment } from "../scripts/validate-firebase-build-env.mjs";
 
 const completeClientConfig = {
   apiKey: "test-api-key",
@@ -36,6 +37,44 @@ assert.deepEqual(
   getMissingFirebaseClientConfig(null),
   ["apiKey", "authDomain", "projectId", "appId"],
 );
+
+// Vercel Preview/Production builds must fail closed when the browser and Admin
+// SDKs would connect to different Firebase projects or when either binding is absent.
+assert.deepEqual(validateFirebaseBuildEnvironment({}), { skipped: true });
+assert.deepEqual(
+  validateFirebaseBuildEnvironment({ VERCEL_ENV: "development" }),
+  { skipped: true },
+);
+for (const environment of ["preview", "production"]) {
+  const matchingConfig = {
+    VERCEL: "1",
+    VERCEL_ENV: environment,
+    VITE_FIREBASE_PROJECT_ID: "demo-quickkitai",
+    FIREBASE_PROJECT_ID: "demo-quickkitai",
+  };
+  assert.deepEqual(validateFirebaseBuildEnvironment(matchingConfig), {
+    skipped: false,
+    environment,
+  });
+  assert.throws(
+    () => validateFirebaseBuildEnvironment({ ...matchingConfig, FIREBASE_PROJECT_ID: "" }),
+    /both VITE_FIREBASE_PROJECT_ID and FIREBASE_PROJECT_ID are required/,
+  );
+  assert.throws(
+    () => validateFirebaseBuildEnvironment({ ...matchingConfig, VITE_FIREBASE_PROJECT_ID: "" }),
+    /both VITE_FIREBASE_PROJECT_ID and FIREBASE_PROJECT_ID are required/,
+  );
+  assert.throws(
+    () => validateFirebaseBuildEnvironment({ ...matchingConfig, FIREBASE_PROJECT_ID: "different-project" }),
+    /must match for the Vercel deployment/,
+  );
+}
+assert.throws(
+  () => validateFirebaseBuildEnvironment({ VERCEL: "1" }),
+  /VERCEL_ENV must be preview or production/,
+);
+const rootPackage = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+assert.match(rootPackage.scripts?.build ?? "", /validate-firebase-build-env\.mjs/);
 
 const rootConfigPath = fileURLToPath(new URL("../firebase.json", import.meta.url));
 const nestedConfigPath = fileURLToPath(new URL("../quickkit-automation-agent-main/firebase.json", import.meta.url));

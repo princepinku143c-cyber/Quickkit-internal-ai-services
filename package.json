@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-public-routes.mjs",
+    "build": "node scripts/validate-firebase-build-env.mjs && vite build && node scripts/prerender-public-routes.mjs",
     "preview": "vite preview",
     "test:api": "node tests/api-test.js",
     "test:api-guard": "node tests/api-integration-guard.test.js",
