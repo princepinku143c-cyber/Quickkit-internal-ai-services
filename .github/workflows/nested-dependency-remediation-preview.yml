@@ -1,4 +1,4 @@
-name: Nested dependency remediation preview
+name: Dependency remediation preview
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
       - security/remove-hardcoded-opencode-key-20261111
     paths:
       - .github/workflows/nested-dependency-remediation-preview.yml
+      - package.json
       - quickkit-automation-agent-main/package.json
       - quickkit-automation-agent-main/api/**
       - quickkit-automation-agent-main/lib/**
       - quickkit-automation-agent-main/functions/**
-  # Push updates to this workflow are the safe non-interactive trigger; the lockfile-only remediation commit does not retrigger this job.
   workflow_dispatch:
 
 permissions:
@@ -22,90 +22,145 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: quickkit-automation-agent-main/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            quickkit-automation-agent-main/package-lock.json
 
-      - name: Apply only semver-compatible lockfile fixes (no force, no scripts)
-        id: audit_fix
+      - name: Apply only semver-compatible root lockfile fixes (no force, no scripts)
+        id: root_audit_fix
+        continue-on-error: true
+        run: npm audit fix --package-lock-only --ignore-scripts --no-fund --no-progress
+
+      - name: Apply only semver-compatible nested lockfile fixes (no force, no scripts)
+        id: nested_audit_fix
         continue-on-error: true
         run: npm audit fix --prefix quickkit-automation-agent-main --package-lock-only --ignore-scripts --no-fund --no-progress
 
       - name: Verify dependency manifests were not changed
         id: manifest_guard
-        run: git diff --exit-code -- quickkit-automation-agent-main/package.json
+        run: git diff --exit-code -- package.json quickkit-automation-agent-main/package.json
 
-      - name: Install the proposed lockfile without install scripts
+      - name: Install root dependencies without install scripts
+        id: root_install
+        continue-on-error: true
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Install nested automation dependencies without install scripts
         id: nested_install
         continue-on-error: true
         run: npm ci --prefix quickkit-automation-agent-main --ignore-scripts --no-audit --no-fund
 
-      - name: Validate nested TypeScript
-        id: lint
-        if: ${{ !cancelled() }}
+      - name: Validate root build, Firebase boundary, API and security regressions
+        id: root_validation
+        if: ${{ !cancelled() && steps.root_install.outcome == 'success' }}
         continue-on-error: true
-        run: npm run --prefix quickkit-automation-agent-main lint
+        run: |
+          node tests/firebase-config-contract.test.mjs
+          npm run test:security
+          npm run test:api-guard
+          npm run test:lead-idempotency
+          npm run test:aeo-api
+          npm run build
+          npx tsc --noEmit
 
-      - name: Validate nested production build
-        id: build
-        if: ${{ !cancelled() }}
+      - name: Validate nested automation TypeScript and production build
+        id: nested_validation
+        if: ${{ !cancelled() && steps.nested_install.outcome == 'success' }}
         continue-on-error: true
-        run: npm run --prefix quickkit-automation-agent-main build
+        run: |
+          npm run --prefix quickkit-automation-agent-main lint
+          npm run --prefix quickkit-automation-agent-main build
 
-      - name: Capture post-remediation audit JSON
-        id: audit_after
+      - name: Audit root dependencies after remediation
+        id: root_audit_after
+        if: ${{ !cancelled() && steps.root_install.outcome == 'success' }}
+        continue-on-error: true
+        run: npm audit --audit-level=low
+
+      - name: Audit nested dependencies after remediation
+        id: nested_audit_after
+        if: ${{ !cancelled() && steps.nested_install.outcome == 'success' }}
+        continue-on-error: true
+        run: npm audit --prefix quickkit-automation-agent-main --audit-level=low
+
+      - name: Capture lockfile and audit evidence
+        id: evidence
         if: always()
         continue-on-error: true
         run: |
-          mkdir -p nested-audit-remediation
-          npm audit --prefix quickkit-automation-agent-main --json > nested-audit-remediation/audit-after.json || true
-          node -e "const a=require('./nested-audit-remediation/audit-after.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2))"
-          git show HEAD:quickkit-automation-agent-main/package-lock.json > nested-audit-remediation/package-lock-before.json
-          cp quickkit-automation-agent-main/package-lock.json nested-audit-remediation/package-lock-after.json
-          cp quickkit-automation-agent-main/package.json nested-audit-remediation/package-manifest.json
+          mkdir -p dependency-remediation
+          npm audit --json > dependency-remediation/root-audit-after.json || true
+          npm audit --prefix quickkit-automation-agent-main --json > dependency-remediation/nested-audit-after.json || true
+          git show HEAD:package-lock.json > dependency-remediation/root-lockfile-before.json
+          cp package-lock.json dependency-remediation/root-lockfile-after.json
+          git show HEAD:quickkit-automation-agent-main/package-lock.json > dependency-remediation/nested-lockfile-before.json
+          cp quickkit-automation-agent-main/package-lock.json dependency-remediation/nested-lockfile-after.json
+          cp package.json dependency-remediation/root-manifest.json
+          cp quickkit-automation-agent-main/package.json dependency-remediation/nested-manifest.json
 
       - name: Upload reviewable lockfile and audit evidence
         id: artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nested-dependency-remediation-preview
-          path: nested-audit-remediation/
+          name: quickkit-dependency-remediation-preview
+          path: dependency-remediation/
           if-no-files-found: warn
           retention-days: 7
 
       - name: Commit tested patch-level lockfile remediation to this feature branch
         if: ${{ always() && !cancelled() }}
         env:
-          AUDIT_FIX_OUTCOME: ${{ steps.audit_fix.outcome }}
+          ROOT_AUDIT_FIX_OUTCOME: ${{ steps.root_audit_fix.outcome }}
+          NESTED_AUDIT_FIX_OUTCOME: ${{ steps.nested_audit_fix.outcome }}
           MANIFEST_GUARD_OUTCOME: ${{ steps.manifest_guard.outcome }}
+          ROOT_INSTALL_OUTCOME: ${{ steps.root_install.outcome }}
           NESTED_INSTALL_OUTCOME: ${{ steps.nested_install.outcome }}
-          LINT_OUTCOME: ${{ steps.lint.outcome }}
-          BUILD_OUTCOME: ${{ steps.build.outcome }}
-          AUDIT_AFTER_OUTCOME: ${{ steps.audit_after.outcome }}
+          ROOT_VALIDATION_OUTCOME: ${{ steps.root_validation.outcome }}
+          NESTED_VALIDATION_OUTCOME: ${{ steps.nested_validation.outcome }}
+          ROOT_AUDIT_AFTER_OUTCOME: ${{ steps.root_audit_after.outcome }}
+          NESTED_AUDIT_AFTER_OUTCOME: ${{ steps.nested_audit_after.outcome }}
+          EVIDENCE_OUTCOME: ${{ steps.evidence.outcome }}
         run: |
           set -euo pipefail
-          if [ "$AUDIT_FIX_OUTCOME" != "success" ]; then
-            echo "::error::The non-force audit fix step outcome was $AUDIT_FIX_OUTCOME; refusing to commit."
-            exit 1
-          fi
-          for item in MANIFEST_GUARD_OUTCOME NESTED_INSTALL_OUTCOME LINT_OUTCOME BUILD_OUTCOME AUDIT_AFTER_OUTCOME; do
+          for item in ROOT_AUDIT_FIX_OUTCOME NESTED_AUDIT_FIX_OUTCOME MANIFEST_GUARD_OUTCOME ROOT_INSTALL_OUTCOME NESTED_INSTALL_OUTCOME ROOT_VALIDATION_OUTCOME NESTED_VALIDATION_OUTCOME ROOT_AUDIT_AFTER_OUTCOME NESTED_AUDIT_AFTER_OUTCOME EVIDENCE_OUTCOME; do
             value="${!item}"
             if [ "$value" != "success" ]; then
-              echo "::error::$item was $value; refusing to commit the proposed lockfile."
+              echo "::error::$item was $value; refusing to commit dependency changes."
               exit 1
             fi
           done
-          node -e 'const a=require("./nested-audit-remediation/audit-after.json"); const v=a.metadata?.vulnerabilities; if (!v || !Number.isInteger(v.high) || !Number.isInteger(v.critical)) { console.error("Post-fix audit metadata is missing or invalid."); process.exit(1); } console.log("Post-fix audit:", JSON.stringify(v)); if ((v.high || 0) !== 0 || (v.critical || 0) !== 0) { console.error("Refusing to commit while high or critical advisories remain."); process.exit(1); }'
-          git diff --exit-code -- quickkit-automation-agent-main/package.json
-          if git diff --quiet -- quickkit-automation-agent-main/package-lock.json; then
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          for (const path of [
+            'dependency-remediation/root-audit-after.json',
+            'dependency-remediation/nested-audit-after.json'
+          ]) {
+            const report = JSON.parse(fs.readFileSync(path, 'utf8'));
+            const summary = report.metadata?.vulnerabilities;
+            if (!summary || typeof summary !== 'object') {
+              console.error('Invalid npm audit summary:', path);
+              process.exit(1);
+            }
+            console.log(path, JSON.stringify(summary));
+            if (Object.values(summary).some(value => typeof value === 'number' && value > 0)) {
+              console.error('Vulnerabilities remain; refusing to commit:', path);
+              process.exit(1);
+            }
+          }
+          NODE
+          git diff --exit-code -- package.json quickkit-automation-agent-main/package.json
+          if git diff --quiet -- package-lock.json quickkit-automation-agent-main/package-lock.json; then
             echo "No lockfile changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add quickkit-automation-agent-main/package-lock.json
-          git commit -m "fix(deps): patch nested dependency vulnerabilities"
+          git add package-lock.json quickkit-automation-agent-main/package-lock.json
+          git commit -m "fix(deps): patch root and nested dependency advisories"
           git push origin HEAD:refs/heads/security/remove-hardcoded-opencode-key-20261111
