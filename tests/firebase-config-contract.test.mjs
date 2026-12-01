@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { getMissingFirebaseClientConfig, isFirebaseClientConfigComplete } from "../lib/firebaseConfig.js";
-import { validateFirebaseBuildEnvironment } from "../scripts/validate-firebase-build-env.mjs";
+import { QUICKKITAI_VERCEL_PROJECT_ID, validateFirebaseBuildEnvironment } from "../scripts/validate-firebase-build-env.mjs";
 
 const completeClientConfig = {
   apiKey: "test-api-key",
@@ -49,6 +49,7 @@ for (const environment of ["preview", "production"]) {
   const matchingConfig = {
     VERCEL: "1",
     VERCEL_ENV: environment,
+    VERCEL_PROJECT_ID: QUICKKITAI_VERCEL_PROJECT_ID,
     VITE_FIREBASE_PROJECT_ID: "demo-quickkitai",
     FIREBASE_PROJECT_ID: "demo-quickkitai",
   };
@@ -69,6 +70,30 @@ for (const environment of ["preview", "production"]) {
     /must match for the Vercel deployment/,
   );
 }
+assert.deepEqual(
+  validateFirebaseBuildEnvironment({
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    VERCEL_PROJECT_ID: "prj_other_vercel_project",
+  }),
+  { skipped: true, reason: "not-quickkitai-project" },
+);
+assert.deepEqual(
+  validateFirebaseBuildEnvironment({
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "proud-chandrasekhar-preview.vercel.app",
+  }),
+  { skipped: true, reason: "project-scope-unavailable" },
+);
+assert.throws(
+  () => validateFirebaseBuildEnvironment({
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "quickkit-internal-ai-services-preview.vercel.app",
+  }),
+  /VERCEL_PROJECT_ID is required to safely scope/,
+);
 assert.throws(
   () => validateFirebaseBuildEnvironment({ VERCEL: "1" }),
   /VERCEL_ENV must be preview or production/,
