@@ -40,10 +40,10 @@ assert.deepEqual(
 
 // Vercel Preview/Production builds must fail closed when the browser and Admin
 // SDKs would connect to different Firebase projects or when either binding is absent.
-assert.deepEqual(validateFirebaseBuildEnvironment({}), { skipped: true });
+assert.deepEqual(validateFirebaseBuildEnvironment({}), { skipped: true, reason: "not-a-vercel-preview-or-production-build" });
 assert.deepEqual(
   validateFirebaseBuildEnvironment({ VERCEL_ENV: "development" }),
-  { skipped: true },
+  { skipped: true, reason: "not-a-vercel-preview-or-production-build" },
 );
 for (const environment of ["preview", "production"]) {
   const matchingConfig = {
