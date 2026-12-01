@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { getMissingFirebaseClientConfig, isFirebaseClientConfigComplete } from "../lib/firebaseConfig.js";
-import { QUICKKITAI_VERCEL_PROJECT_ID, validateFirebaseBuildEnvironment } from "../scripts/validate-firebase-build-env.mjs";
+import { QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID, QUICKKITAI_VERCEL_PROJECT_ID, validateFirebaseBuildEnvironment } from "../scripts/validate-firebase-build-env.mjs";
 
 const completeClientConfig = {
   apiKey: "test-api-key",
@@ -39,7 +39,7 @@ assert.deepEqual(
 );
 
 // Vercel Preview/Production builds must fail closed when the browser and Admin
-// SDKs would connect to different Firebase projects or when either binding is absent.
+// SDKs differ; Preview must also be isolated from the approved Production project.
 assert.deepEqual(validateFirebaseBuildEnvironment({}), { skipped: true, reason: "not-a-vercel-preview-or-production-build" });
 assert.deepEqual(
   validateFirebaseBuildEnvironment({ VERCEL_ENV: "development" }),
@@ -50,8 +50,8 @@ for (const environment of ["preview", "production"]) {
     VERCEL: "1",
     VERCEL_ENV: environment,
     VERCEL_PROJECT_ID: QUICKKITAI_VERCEL_PROJECT_ID,
-    VITE_FIREBASE_PROJECT_ID: "demo-quickkitai",
-    FIREBASE_PROJECT_ID: "demo-quickkitai",
+    VITE_FIREBASE_PROJECT_ID: environment === "production" ? QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID : "demo-quickkitai-staging",
+    FIREBASE_PROJECT_ID: environment === "production" ? QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID : "demo-quickkitai-staging",
   };
   assert.deepEqual(validateFirebaseBuildEnvironment(matchingConfig), {
     skipped: false,
@@ -69,6 +69,27 @@ for (const environment of ["preview", "production"]) {
     () => validateFirebaseBuildEnvironment({ ...matchingConfig, FIREBASE_PROJECT_ID: "different-project" }),
     /must match for the Vercel deployment/,
   );
+  if (environment === "preview") {
+    const productionTargetedPreview = {
+      ...matchingConfig,
+      VITE_FIREBASE_PROJECT_ID: QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID,
+      FIREBASE_PROJECT_ID: QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID,
+    };
+    assert.throws(
+      () => validateFirebaseBuildEnvironment(productionTargetedPreview),
+      /dedicated staging Firebase project/,
+    );
+  } else {
+    const unexpectedProductionProject = {
+      ...matchingConfig,
+      VITE_FIREBASE_PROJECT_ID: "unexpected-production-project",
+      FIREBASE_PROJECT_ID: "unexpected-production-project",
+    };
+    assert.throws(
+      () => validateFirebaseBuildEnvironment(unexpectedProductionProject),
+      /approved Firebase project/,
+    );
+  }
 }
 assert.deepEqual(
   validateFirebaseBuildEnvironment({
@@ -158,4 +179,4 @@ for (const entrypoint of ["package.json", "index.js", "index.ts"]) {
   );
 }
 
-console.log("PASS: root and nested Firebase configs resolve to separate existing rules; no default project aliases are committed; nested indexes and CI emulator port are valid; unfinished nested Functions remain unregistered.");
+console.log("PASS: Firebase client/Admin binding and Preview/Production project separation are enforced; root/nested rules, indexes, emulator port, project aliases and Functions deployment boundaries are valid.");
