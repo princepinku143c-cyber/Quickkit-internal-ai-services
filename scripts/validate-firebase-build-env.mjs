@@ -2,14 +2,15 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const QUICKKITAI_VERCEL_PROJECT_ID = "prj_6L53sWrE1IW89n2ROZAU6BaSiRnk";
+export const QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID = "ai-crm-system-d28ef";
 
 /**
  * Validate the Firebase project binding before a QuickKitAI Vercel build.
  *
  * Other Vercel projects may share this repository but have different runtime
  * contracts. They must not inherit QuickKitAI's Firebase build requirement.
- * This checks client/Admin alignment within one deployment; it does not certify
- * that Preview and Production use separate Firebase projects.
+ * It also pins the approved Production project and prevents Preview from
+ * pointing at it; Preview must use a dedicated staging Firebase project.
  */
 export function validateFirebaseBuildEnvironment(env = process.env) {
   const deploymentEnvironment = typeof env.VERCEL_ENV === "string"
@@ -52,6 +53,18 @@ export function validateFirebaseBuildEnvironment(env = process.env) {
   }
   if (clientProjectId !== adminProjectId) {
     throw new Error("Firebase client and Admin project IDs must match for the Vercel deployment.");
+  }
+  if (
+    deploymentEnvironment === "production"
+    && clientProjectId !== QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID
+  ) {
+    throw new Error("QuickKitAI Production must use its approved Firebase project.");
+  }
+  if (
+    deploymentEnvironment === "preview"
+    && clientProjectId === QUICKKITAI_PRODUCTION_FIREBASE_PROJECT_ID
+  ) {
+    throw new Error("QuickKitAI Preview must use a dedicated staging Firebase project, not the Production Firebase project.");
   }
 
   return { skipped: false, environment: deploymentEnvironment };
